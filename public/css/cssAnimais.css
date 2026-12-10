@@ -1,0 +1,900 @@
+
+/* =====================================================
+   TABELA DE BOVINOS
+===================================================== */
+
+.tabela-bovinos-container {
+    width: 100%;
+    max-height: 390px;
+    overflow: auto;
+    border: 1px solid #e3e9e0;
+    border-radius: 10px;
+}
+
+.tabela-bovinos th {
+    background-color: #f5f8f2;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.tabela-bovinos {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+.tabela-bovinos th,
+.tabela-bovinos td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+}
+
+.tabela-bovinos th {
+    background-color: #f9fafb;
+    font-weight: 600;
+}
+
+/* =====================================================
+   INDICADORES DA TELA DE ANIMAIS
+===================================================== */
+
+.animais-indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 14px 32px 2px;
+}
+
+.indicador-animal {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px;
+    min-width: 0;
+}
+
+.indicador-label {
+    display: block;
+    color: #879187;
+    font-size: 10px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.indicador-valor {
+    display: block;
+    color: #294b35;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+    .animais-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin: 20px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .animais-indicadores {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================================
+   GRÁFICOS DE ANIMAIS
+===================================================== */
+
+.graficos-animais {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 24px 32px 20px;
+    align-items: stretch;
+}
+
+.card-grafico {
+    min-width: 0;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.grafico-cabecalho {
+    margin-bottom: 14px;
+}
+
+.grafico-cabecalho h3 {
+    margin: 0 0 6px;
+    color: #1f2937;
+    font-size: 16px;
+}
+
+.grafico-cabecalho p {
+    margin: 0;
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+.grafico-container {
+    position: relative;
+    width: 100%;
+    height: 250px;
+}
+
+@media (max-width: 900px) {
+    .graficos-animais {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .graficos-animais {
+        margin: 20px 15px;
+        gap: 14px;
+    }
+
+    .card-grafico {
+        padding: 14px;
+    }
+
+    .grafico-container {
+        height: 220px;
+    }
+}
+
+/* =====================================================
+   PESQUISA E FILTROS DOS BOVINOS
+===================================================== */
+
+.ferramentas-bovinos {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.pesquisa-bovinos {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 220px;
+    gap: 6px;
+}
+
+.pesquisa-bovinos label,
+.filtro-bovino label {
+    color: #4b5563;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pesquisa-bovinos input,
+.filtro-bovino select {
+    min-height: 40px;
+    padding: 9px 11px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #374151;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.pesquisa-bovinos input {
+    width: 100%;
+}
+
+.filtros-bovinos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filtro-bovino {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 145px;
+}
+
+.filtro-bovino select {
+    width: 100%;
+}
+
+#contadorBovinos {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+#nenhumResultado td {
+    padding: 24px;
+    text-align: center;
+    color: #6b7280;
+}
+
+@media (max-width: 700px) {
+    .ferramentas-bovinos {
+        align-items: stretch;
+    }
+
+    .filtros-bovinos {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================================
+   MODAL E DETALHES DO BOVINO
+===================================================== */
+
+.modal-bovino {
+    width: min(1200px, 96vw);
+    max-height: 92vh;
+    overflow-y: auto;
+}
+
+.layout-detalhes-bovino {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.85fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.painel-informacoes-bovino,
+.painel-historico-peso {
+    min-width: 0;
+}
+
+.titulo-secao-detalhes {
+    margin-bottom: 18px;
+}
+
+.titulo-secao-detalhes h4 {
+    color: #294b35;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.titulo-secao-detalhes p {
+    color: #6b7280;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.painel-historico-peso {
+    padding: 18px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #fafcf9;
+}
+
+#historicoPesoConteudo {
+    max-height: 480px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.historico-peso-carregando,
+.historico-peso-vazio {
+    padding: 25px 12px;
+    text-align: center;
+    color: #9ca3af;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.historico-peso-ultima {
+    padding: 17px;
+    margin-bottom: 16px;
+    border-radius: 9px;
+    background: #edf5e9;
+}
+
+.historico-peso-ultima span {
+    display: block;
+    color: #5c7555;
+    font-size: 11px;
+}
+
+.historico-peso-ultima strong {
+    display: block;
+    margin: 7px 0;
+    color: #286b21;
+    font-size: 25px;
+}
+
+.historico-peso-ultima small {
+    color: #6b7280;
+    font-size: 11px;
+}
+
+.historico-peso-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.historico-peso-item {
+    padding: 13px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.historico-peso-item-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.historico-peso-item strong {
+    color: #374151;
+    font-size: 14px;
+}
+
+.historico-peso-item small {
+    display: block;
+    margin-top: 6px;
+    color: #9ca3af;
+    font-size: 11px;
+}
+
+.historico-peso-observacao {
+    margin-top: 8px;
+    color: #6b7280;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+@media (max-width: 800px) {
+    .layout-detalhes-bovino {
+        grid-template-columns: 1fr;
+    }
+
+    #historicoPesoConteudo {
+        max-height: 350px;
+    }
+}
+
+/* =====================================================
+   CAMPOS DO MODAL DE BOVINOS
+===================================================== */
+
+.campos-bovino-modal {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.campo-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.campo-modal label {
+    color: #4b5563;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.campo-modal input,
+.campo-modal select {
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 11px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #374151;
+    box-sizing: border-box;
+    font-size: 13px;
+}
+
+.campo-modal input:disabled,
+.campo-modal select:disabled {
+    background: #f3f4f6;
+    color: #4b5563;
+    cursor: default;
+}
+
+@media (max-width: 600px) {
+    .campos-bovino-modal {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================================
+   BOTÃO EXCLUIR
+===================================================== */
+
+.btn-excluir {
+    padding: 10px 16px;
+    border: 1px solid #b91c1c;
+    border-radius: 7px;
+    background-color: #b91c1c;
+    color: #ffffff;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.btn-excluir:hover {
+    background-color: #991b1b;
+    border-color: #991b1b;
+}
+
+/* =====================================================
+   CARD E BOTÕES DE BOVINOS
+===================================================== */
+
+.card-box {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 15px 20px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    margin: 1px 30px 40px;
+}
+
+.card-header-flex {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    margin-bottom: 5px;
+}
+
+.card-header-flex h3 {
+    margin-right: auto;
+}
+
+.card-header-flex .total-bovinos {
+    margin-left: auto;
+}
+
+.card-box h3 {
+    font-size: 20px;
+    color: #1f2937;
+}
+
+.botao-padrao {
+    background-color: #16a34a;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal-containerNovoBov {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 760px;
+    max-height: 90vh;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    overflow-y: auto;
+    animation: modalSurgir 0.25s ease-out;
+}
+
+/* =====================================================
+   PESAGEM COLETIVA
+===================================================== */
+
+.modal-pesagem-grande {
+    width: min(1050px, 96vw);
+    max-height: 92vh;
+}
+
+.modal-conferencia-pesagem {
+    width: min(850px, 95vw);
+    max-height: 90vh;
+}
+
+.modal-body-pesagem,
+.modal-body-conferencia-pesagem {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.campos-sessao-pesagem {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 18px;
+}
+
+.campo-pesagem {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.campo-pesagem label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #4b5563;
+}
+
+.campo-pesagem input,
+.campo-pesagem textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.campo-pesagem textarea {
+    resize: vertical;
+    min-height: 42px;
+}
+
+.titulo-lista-pesagem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.titulo-lista-pesagem h4,
+.tabela-conferencia-pesagem h4 {
+    color: #294b35;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.titulo-lista-pesagem p {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.selecionar-todos-pesagem {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #374151;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.selecionar-todos-pesagem input,
+.js-selecionar-pesagem {
+    width: 16px;
+    height: 16px;
+    accent-color: #347f2a;
+    cursor: pointer;
+}
+
+.pesquisa-pesagem {
+    position: relative;
+    margin-bottom: 12px;
+}
+
+.pesquisa-pesagem input {
+    width: 100%;
+    height: 42px;
+    padding: 10px 38px 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    box-sizing: border-box;
+    font-size: 13px;
+}
+
+.pesquisa-pesagem button {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    font-size: 20px;
+    color: #9ca3af;
+    cursor: pointer;
+}
+
+.tabela-animais-pesagem {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.tabela-animais-pesagem table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 620px;
+}
+
+.tabela-animais-pesagem th {
+    background: #f4f7f3;
+    color: #4b5563;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 12px;
+    text-align: left;
+}
+
+.tabela-animais-pesagem td {
+    padding: 11px 12px;
+    border-top: 1px solid #e5e7eb;
+    color: #374151;
+    font-size: 12px;
+}
+
+.tabela-animais-pesagem tr:hover {
+    background: #fafcf9;
+}
+
+.identificacao-animal-pesagem {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.identificacao-animal-pesagem strong {
+    color: #374151;
+    font-size: 13px;
+}
+
+.identificacao-animal-pesagem small {
+    color: #9ca3af;
+    font-size: 11px;
+}
+
+.js-peso-animal {
+    width: 125px;
+    height: 36px;
+    padding: 7px 9px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 12px;
+}
+
+.js-peso-animal:disabled {
+    background: #f3f4f6;
+    cursor: not-allowed;
+}
+
+.js-peso-animal:not(:disabled):focus {
+    outline: none;
+    border-color: #347f2a;
+    box-shadow: 0 0 0 2px rgba(52, 127, 42, 0.12);
+}
+
+.sem-animais-pesagem {
+    text-align: center;
+    padding: 25px !important;
+    color: #9ca3af !important;
+}
+
+.resumo-sessao-pesagem {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.total-pesagem-card {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    background: #f4f7f3;
+    border-radius: 8px;
+}
+
+.total-pesagem-card span {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.total-pesagem-card strong {
+    color: #286b21;
+    font-size: 20px;
+}
+
+.resumo-dados-pesagem {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.dado-conferencia-pesagem {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 15px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.dado-conferencia-pesagem small {
+    color: #9ca3af;
+    font-size: 11px;
+}
+
+.dado-conferencia-pesagem strong {
+    color: #374151;
+    font-size: 16px;
+}
+
+.observacoes-conferencia-pesagem {
+    padding: 14px;
+    border-radius: 8px;
+    background: #f8faf8;
+}
+
+.observacoes-conferencia-pesagem strong {
+    color: #374151;
+    font-size: 12px;
+}
+
+.observacoes-conferencia-pesagem p {
+    margin-top: 7px;
+    color: #6b7280;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+@media (max-width: 650px) {
+    .campos-sessao-pesagem {
+        grid-template-columns: 1fr;
+    }
+
+    .titulo-lista-pesagem {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .resumo-sessao-pesagem,
+    .resumo-dados-pesagem {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* DIMENSÕES DOS MODAIS DE BOVINOS E PESAGEM */
+
+.modal-container.modal-bovino {
+    width: 96vw;
+    max-width: 1200px;
+    max-height: 92vh;
+    overflow-y: auto;
+}
+
+.modal-container.modal-pesagem-grande {
+    width: 96vw;
+    max-width: 1050px;
+    max-height: 92vh;
+    overflow-y: auto;
+}
+
+.modal-container.modal-conferencia-pesagem {
+    width: 95vw;
+    max-width: 850px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.layout-detalhes-bovino {
+    grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.85fr);
+    gap: 25px;
+    width: 100%;
+}
+
+.painel-informacoes-bovino,
+.painel-historico-peso {
+    width: 100%;
+}
+
+.painel-historico-peso {
+    max-height: 560px;
+}
+
+#historicoPesoConteudo {
+    max-height: 460px;
+    overflow-y: auto;
+}
+
+@media (max-width: 800px) {
+    .modal-container.modal-bovino {
+        width: 96vw;
+        max-width: 96vw;
+    }
+
+    .layout-detalhes-bovino {
+        grid-template-columns: 1fr;
+    }
+
+    .painel-historico-peso {
+        max-height: none;
+    }
+}
+
+.lista-pesagem-limitada {
+    width: 100%;
+    max-height: 390px;
+    overflow: auto;
+    border: 1px solid #e3e9e0;
+    border-radius: 10px;
+}
+
+.lista-pesagem-limitada table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.lista-pesagem-limitada thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: #f5f8f2;
+}
+
+/* =====================================================
+   AJUSTES: ESPAÇAMENTO E MODAL DE NOVO BOVINO
+===================================================== */
+
+/* Distância entre a navbar superior e os primeiros indicadores. */
+.animais-indicadores {
+    margin-top: 30px;
+}
+
+/* Modal de cadastro: uma única área aproveitando toda a largura. */
+#modalNovoBovino .modal-containerNovoBov {
+    width: min(780px, 94vw);
+    max-width: 780px;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+}
+
+#modalNovoBovino .layout-detalhes-bovino {
+    display: block;
+    width: 100%;
+}
+
+#modalNovoBovino .painel-informacoes-bovino {
+    width: 100%;
+    min-width: 0;
+}
+
+#modalNovoBovino .campos-bovino-modal {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+}
+
+#modalNovoBovino .modal-body {
+    padding: 24px;
+}
+
+@media (max-width: 600px) {
+    .animais-indicadores {
+        margin-top: 20px;
+    }
+
+    #modalNovoBovino .campos-bovino-modal {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #modalNovoBovino .modal-body {
+        padding: 18px;
+    }
+}

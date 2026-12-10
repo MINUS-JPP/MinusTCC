@@ -1,0 +1,629 @@
+
+/* =====================================================
+   MODAL DE REPRODUÇÃO
+===================================================== */
+
+.modal-container.modal-reproducao {
+    width: min(680px, 94vw);
+    max-width: 680px;
+}
+
+.campos-reproducao-modal {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.campo-reproducao-completo {
+    grid-column: 1 / -1;
+}
+
+.campos-reproducao-modal .campo-modal textarea {
+    width: 100%;
+    min-height: 110px;
+    padding: 10px 11px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #374151;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 13px;
+    resize: vertical;
+}
+
+.campos-reproducao-modal .campo-modal textarea:focus {
+    outline: none;
+    border-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+}
+
+.campos-reproducao-modal .campo-modal small {
+    color: #6b7280;
+    font-size: 11px;
+}
+
+@media (max-width: 600px) {
+    .campos-reproducao-modal {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-reproducao-completo {
+        grid-column: auto;
+    }
+}
+
+/* =====================================================
+   FILTROS EM FORMATO DE PASTINHAS
+===================================================== */
+
+.reproducao-fichas {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    margin-top: 20px;
+    padding: 10px 10px 0;
+    border-bottom: 1px solid #dfe5dc;
+    overflow-x: auto;
+}
+
+.reproducao-ficha {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 16px;
+    background: #f1f4ef;
+    border: 1px solid #dfe5dc;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    color: #586657;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.reproducao-ficha:hover {
+    background: #e6eee3;
+    color: #237a23;
+}
+
+.reproducao-ficha.ativa {
+    background: #ffffff;
+    color: #237a23;
+    border-color: #dfe5dc;
+    box-shadow: inset 0 3px 0 #237a23;
+}
+
+.reproducao-ficha-contagem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 5px;
+    border-radius: 6px;
+    background: #e4e9e1;
+    color: #52614f;
+    font-size: 14px;
+}
+
+/* =====================================================
+   PESQUISA E FILTROS
+===================================================== */
+
+.reproducao-filtros {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.reproducao-campo-pesquisa {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 220px;
+}
+
+.reproducao-campo-pesquisa span {
+    color: #4b5563;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.reproducao-campo-pesquisa input {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    background: #fff;
+    color: #374151;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+.reproducao-campo-pesquisa input:focus {
+    border-color: #398348;
+    box-shadow: 0 0 0 3px rgba(57, 131, 72, 0.12);
+}
+
+@media (max-width: 600px) {
+    .reproducao-filtros {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .reproducao-campo-pesquisa {
+        width: 100%;
+    }
+}
+
+/* =====================================================
+   TABELA DE REPRODUÇÃO
+===================================================== */
+
+.tabela-reproducao-container {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden; 
+}
+
+.tabela-reproducao {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.tabela-reproducao th,
+.tabela-reproducao td {
+    padding: 9px 6px;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    font-size: 16px;
+    line-height: 1.4;
+    vertical-align: middle;
+}
+
+/* Distribuição do espaço entre as colunas */
+
+.tabela-reproducao th:nth-child(1) { width: 16%; }
+.tabela-reproducao th:nth-child(2) { width: 9%; }
+.tabela-reproducao th:nth-child(3) { width: 13%; }
+.tabela-reproducao th:nth-child(4) { width: 8%; }
+.tabela-reproducao th:nth-child(5) { width: 14%; }
+.tabela-reproducao th:nth-child(6) { width: 10%; }
+.tabela-reproducao th:nth-child(7) { width: 10%; }
+.tabela-reproducao th:nth-child(8) { width: 20%; }
+
+/* Botão de diagnóstico */
+
+.tabela-reproducao td button {
+    max-width: 100%;
+    padding: 7px 8px;
+    font-size: 10px;
+    white-space: normal;
+    line-height: 1.3;
+}
+
+/* =====================================================
+   PRIMEIRA BOX DA REPRODUÇÃO
+===================================================== */
+
+.card-box-reproducao {
+    margin: 20px 30px 22px ;
+    padding: 22px 24px;
+}
+
+.cabecalho-reproducao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.reproducao-introducao {
+    flex: 1 1 280px;
+    min-width: 0;
+}
+
+.reproducao-introducao h3 {
+    margin: 0 0 7px;
+    color: #1f2937;
+    font-size: 17px;
+}
+
+.reproducao-introducao p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.reproducao-cabecalho-acoes {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-left: auto;
+}
+
+.reproducao-disponiveis {
+    padding: 9px 12px;
+    border-radius: 7px;
+    background: #f0f5ee;
+    color: #34723b;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.reproducao-botao-cadastro {
+    min-height: 30px;
+    white-space: nowrap;
+}
+
+.reproducao-aviso {
+    margin-top: 18px;
+    padding: 12px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 7px;
+    background: #f9fafb;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    .abas-rebanho {
+        margin: 15px;
+    }
+
+    .card-box-reproducao {
+        margin: 20px 15px 20px;
+        padding: 18px;
+    }
+
+    .cabecalho-reproducao {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .reproducao-cabecalho-acoes {
+        justify-content: flex-start;
+        width: 100%;
+    }
+}
+
+/* =====================================================
+   PESQUISA DE VACAS PARA PROCEDIMENTO
+===================================================== */
+
+.lista-sugestoes-vaca {
+    display: flex;
+    flex-direction: column;
+    max-height: 220px;
+    overflow-y: auto;
+    margin-top: 5px;
+    padding: 5px;
+    border: 1px solid #dce4d9;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.lista-sugestoes-vaca[hidden] {
+    display: none;
+}
+
+.opcao-vaca-procedimento {
+    width: 100%;
+    padding: 11px 12px;
+    border: none;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #374151;
+    font-family: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.opcao-vaca-procedimento:hover {
+    background: #edf5e9;
+    color: #237a23;
+}
+
+.opcao-vaca-procedimento[hidden] {
+    display: none;
+}
+
+#nenhumaVacaProcedimento {
+    padding: 10px;
+    color: #777777;
+    font-size: 12px;
+}
+
+/* =====================================================
+   PESQUISA E SELEÇÃO DE TOUROS
+===================================================== */
+
+.lista-sugestoes-touro {
+    display: flex;
+    flex-direction: column;
+    max-height: 240px;
+    overflow-y: auto;
+    margin-top: 6px;
+    padding: 6px;
+    border: 1px solid #dce4d9;
+    border-radius: 9px;
+    background: #ffffff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.lista-sugestoes-touro[hidden] {
+    display: none;
+}
+
+.opcao-touro-procedimento {
+    display: flex;
+    width: 100%;
+    padding: 11px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #374151;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.opcao-touro-procedimento:hover {
+    background: #edf5e9;
+}
+
+.opcao-touro-procedimento[hidden] {
+    display: none;
+}
+
+.touro-opcao-conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.touro-opcao-conteudo strong {
+    color: #344536;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.touro-opcao-conteudo small {
+    color: #7b8579;
+    font-size: 11px;
+}
+
+.opcao-touro-sem-cadastro {
+    margin-bottom: 5px;
+    border-bottom: 1px solid #edf0eb;
+    border-radius: 5px;
+    color: #64745f;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#nenhumTouroProcedimento {
+    padding: 10px;
+    color: #777777;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* =====================================================
+   SUGESTÕES DE GESTAÇÃO PARA REGISTRO DE PARTO
+===================================================== */
+
+.gestacao-opcao-conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.gestacao-opcao-conteudo strong {
+    color: #344536;
+    font-size: 13px;
+}
+
+.gestacao-opcao-conteudo small {
+    color: #7b8579;
+    font-size: 11px;
+}
+
+
+/* =========================================
+   TABELA DE REPRODUÇÃO - VISUAL MODERNIZADO
+========================================= */
+
+.tabela-reproducao-container {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border: 1px solid #e1e9df;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(31, 60, 31, 0.04);
+}
+
+.tabela-reproducao {
+    width: 100%;
+    min-width: 850px;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 0;
+}
+
+/* Cabeçalho */
+
+.tabela-reproducao thead th {
+    padding: 17px 14px;
+    background: #f2f7f0;
+    color: #34513a;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    line-height: 1.4;
+    border-bottom: 1px solid #dfe8dc;
+    white-space: normal;
+    letter-spacing: 0.2px;
+}
+
+/* Cantos arredondados do cabeçalho */
+
+.tabela-reproducao thead th:first-child {
+    border-top-left-radius: 11px;
+}
+
+.tabela-reproducao thead th:last-child {
+    border-top-right-radius: 11px;
+}
+
+/* Células */
+
+.tabela-reproducao tbody td {
+    padding: 18px 14px;
+    color: #465248;
+    font-size: 13px;
+    line-height: 1.6;
+    vertical-align: middle;
+    text-align: left;
+    border-bottom: 1px solid #edf1eb;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Linhas alternadas */
+
+.tabela-reproducao tbody tr:nth-child(even) {
+    background: #fcfdfb;
+}
+
+/* Efeito ao passar o mouse */
+
+.tabela-reproducao tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.tabela-reproducao tbody tr:hover {
+    background: #f5f9f3;
+}
+
+/* Última linha sem borda inferior */
+
+.tabela-reproducao tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Nome do animal */
+
+.tabela-reproducao tbody td:first-child {
+    color: #263c2b;
+    font-weight: 600;
+}
+
+/* Situação reprodutiva */
+
+.tabela-reproducao tbody td:nth-child(5) {
+    color: #55704f;
+    font-weight: 600;
+}
+
+/* Datas */
+
+.tabela-reproducao tbody td:nth-child(6),
+.tabela-reproducao tbody td:nth-child(7) {
+    color: #526354;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* Botões de ação */
+
+.tabela-reproducao td button {
+    max-width: 100%;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 7px;
+    background: #169b4b;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: normal;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.tabela-reproducao td button:hover {
+    background: #117c3b;
+    transform: translateY(-1px);
+}
+
+/* Largura das colunas */
+
+.tabela-reproducao th:nth-child(1) { width: 17%; }
+.tabela-reproducao th:nth-child(2) { width: 13%; }
+.tabela-reproducao th:nth-child(3) { width: 13%; }
+.tabela-reproducao th:nth-child(4) { width: 9%; }
+.tabela-reproducao th:nth-child(5) { width: 15%; }
+.tabela-reproducao th:nth-child(6) { width: 13%; }
+.tabela-reproducao th:nth-child(7) { width: 12%; }
+.tabela-reproducao th:nth-child(8) { width: 8%; }
+
+/* Responsividade */
+
+@media (max-width: 768px) {
+    .tabela-reproducao-container {
+        border-radius: 9px;
+    }
+
+    .tabela-reproducao thead th {
+        padding: 13px 11px;
+        font-size: 11px;
+    }
+
+    .tabela-reproducao tbody td {
+        padding: 14px 11px;
+        font-size: 12px;
+    }
+}
+/* Espaçamento entre o cabeçalho superior e o card */
+.main-content > .header {
+    margin-bottom:30px !important;
+}
+
+/* Altura interna do card de acompanhamento */
+.card-acompanhamento-reproducao {
+    padding-top: 30px !important;
+    padding-bottom: 30px !important;
+    
+}
+
+.card-acompanhamento-reproducao {
+    min-height: 790px !important;
+    padding-bottom: 45px !important;
+}
+/* Aumenta a área interna da tabela */
+.card-acompanhamento-reproducao .tabela-bovinos-container {
+    max-height: 500px !important;
+    overflow-y: auto !important;
+}

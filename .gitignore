@@ -1,0 +1,36 @@
+# Configurações privadas
+.env
+.env.*
+!.env.example
+config.local.php
+
+# Dependências
+/vendor/
+/node_modules/
+
+# Editores
+.vscode/
+.idea/
+
+# Arquivos temporários
+*.log
+*.tmp
+*.bak
+
+# Arquivos compactados
+*.zip
+*.rar
+*.7z
+
+# Backups
+/backups/
+*.sql.gz
+
+# Sistema operacional
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Sessões
+/sessions/
+/logs/

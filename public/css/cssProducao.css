@@ -1,0 +1,1668 @@
+/* ========================================
+   CONTEÚDO PRINCIPAL
+======================================== */
+
+.producao-conteudo {
+    padding: 24px;
+    color: #304b34;
+    min-width: 0;
+}
+
+.producao-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 200px;
+    margin-bottom: 24px;
+}
+
+.producao-cabecalho h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    color: #315b37;
+}
+
+.producao-cabecalho p {
+    margin: 0;
+    color: #7a8678;
+    font-size: 14px;
+}
+
+
+/* ========================================
+   INDICADORES DA PRODUÇÃO
+======================================== */
+
+.producao-indicadores {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.indicador-producao {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #e3e9e0;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.indicador-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: #71806d;
+    font-size: 13px;
+}
+
+.indicador-simbolo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #eaf3e5;
+    color: #39852c;
+    font-weight: 700;
+}
+
+.indicador-producao h3 {
+    margin: 18px 0 8px;
+    color: #315b37;
+    font-size: 28px;
+}
+
+.indicador-producao h3 span {
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.indicador-producao p {
+    margin: 0;
+    color: #8a9587;
+    font-size: 12px;
+}
+
+
+/* ========================================
+   GRÁFICOS
+======================================== */
+
+.graficos-producao {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.graficos-producao .card-grafico {
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.graficos-producao .grafico-cabecalho {
+    margin-bottom: 12px;
+}
+
+.graficos-producao .grafico-cabecalho h3 {
+    margin: 0 0 5px;
+    color: #315b37;
+    font-size: 16px;
+}
+
+.graficos-producao .grafico-cabecalho p {
+    margin: 0;
+    color: #7a8678;
+    font-size: 12px;
+}
+
+.graficos-producao .grafico-container {
+    position: relative;
+    width: 100%;
+    height: 190px;
+}
+
+
+/* ========================================
+   LISTAGENS: ANIMAIS E ORDENHAS
+======================================== */
+
+.producao-listagens {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 0.9fr)
+        minmax(0, 0.9fr);
+    align-items: start;
+    gap: 15px;
+    margin-top: 24px;
+    margin-left: 22px;
+    margin-right: 25px;
+        margin-bottom: 40px
+}
+
+.painel-listagem {
+    min-width: 0;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    margin-left: 0;
+}
+
+.painel-listagem-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.painel-listagem-cabecalho h3 {
+    margin: 0 0 5px;
+    color: #315b37;
+    font-size: 17px;
+}
+
+.painel-listagem-cabecalho p {
+    margin: 0;
+    color: #7a8678;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.contador-listagem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 8px;
+    color: #39852c;
+    background: #eaf3e5;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   PESQUISA DE ANIMAIS
+======================================== */
+
+.pesquisa-animal-producao {
+    margin-bottom: 12px;
+}
+
+.pesquisa-animal-producao input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #dfe5dc;
+    border-radius: 7px;
+    background: #fff;
+    color: #304b34;
+    font-size: 13px;
+    outline: none;
+}
+
+.pesquisa-animal-producao input:focus {
+    border-color: #619b50;
+    box-shadow: 0 0 0 2px rgba(97, 155, 80, 0.12);
+}
+
+
+/* ========================================
+   ITENS DA LISTA DE ANIMAIS
+======================================== */
+
+.lista-animais-producao {
+    display: flex;
+    flex-direction: column;
+    max-height: 650px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin-bottom: 15px
+}
+
+.item-animal-producao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 13px 10px;
+    border: none;
+    border-bottom: 1px solid #edf0eb;
+    background: #fff;
+    color: #304b34;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.item-animal-producao:hover {
+    background: #f5f9f2;
+}
+
+.item-animal-producao:focus-visible {
+    outline: 2px solid #619b50;
+    outline-offset: -2px;
+}
+
+.animal-producao-identificacao {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.animal-producao-identificacao strong {
+    color: #304b34;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.animal-producao-identificacao small {
+    color: #7a8678;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.animal-producao-seta {
+    flex-shrink: 0;
+    color: #619b50;
+    font-size: 25px;
+    line-height: 1;
+}
+
+.mensagem-listagem {
+    padding: 20px 8px;
+    color: #7a8678;
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   FILTROS DO HISTÓRICO DE ORDENHAS
+======================================== */
+
+.filtros-historico-producao {
+    display: grid;
+    grid-template-columns: repeat(2x, minmax(0, 1fr));
+    gap: 12px 10px;
+    margin-bottom: 16px;
+}
+
+.campo-filtro-producao {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.campo-filtro-producao label {
+    color: #52634f;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.campo-filtro-producao input,
+.campo-filtro-producao select {
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+    padding: 8px;
+    border: 1px solid #dfe5dc;
+    border-radius: 7px;
+    background: #fff;
+    color: #304b34;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+.campo-filtro-producao input:focus,
+.campo-filtro-producao select:focus {
+    border-color: #619b50;
+    box-shadow: 0 0 0 2px rgba(97, 155, 80, 0.12);
+}
+
+.botoes-filtro-producao {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-filtrar-producao,
+.btn-limpar-filtro-producao {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 36px;
+    padding: 8px 14px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.btn-filtrar-producao {
+    background: #39852c;
+    color: #fff;
+}
+
+.btn-filtrar-producao:hover {
+    background: #2e7024;
+}
+
+.btn-limpar-filtro-producao {
+    border-color: #dfe5dc;
+    background: #fff;
+    color: #52634f;
+}
+
+.btn-limpar-filtro-producao:hover {
+    background: #f5f9f2;
+}
+
+
+/* ========================================
+   RESUMO DO HISTÓRICO
+======================================== */
+
+.resumo-historico-producao {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.resumo-historico-producao > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    min-width: 0;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f5f8f2;
+}
+
+.resumo-historico-producao small {
+    color: #71806d;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.resumo-historico-producao strong {
+    color: #315b37;
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   TABELA DO HISTÓRICO
+======================================== */
+
+.tabela-historico-producao {
+    width: 100%;
+    overflow-x: auto;
+        max-height: 330px;
+}
+
+.tabela-historico-producao table {
+    width: 100%;
+    min-width: 420px;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.tabela-historico-producao th,
+.tabela-historico-producao td {
+    padding: 11px 8px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.tabela-historico-producao th {
+    background: #f9fafb;
+    color: #52634f;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tabela-historico-producao td {
+    color: #304b34;
+}
+
+.tabela-historico-producao td small {
+    display: block;
+    margin-top: 4px;
+    color: #7a8678;
+    font-size: 11px;
+}
+
+.data-registro-producao,
+.nome-bovino-registro {
+    font-weight: 500;
+}
+
+.litros-normal {
+    color: #287a32;
+    white-space: nowrap;
+}
+
+.litros-nao-contabilizados {
+    color: #c0392b;
+    white-space: nowrap;
+}
+
+.qualidade-registro {
+    display: inline-block;
+    padding: 4px 7px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.qualidade-normal {
+    background: #e7f3e5;
+    color: #287a32;
+}
+
+.qualidade-nao-normal {
+    background: #fbe9e7;
+    color: #b83227;
+}
+
+
+/*    PAGINAÇÃO */
+
+.paginacao-historico-producao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+    font-size: 12px;
+}
+
+.paginacao-historico-producao span {
+    color: #71806d;
+}
+
+.paginacao-historico-producao a {
+    color: #39852c;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.paginacao-historico-producao a:hover {
+    text-decoration: underline;
+}
+
+
+/* ========================================
+   TELAS INTERMEDIÁRIAS
+======================================== */
+
+@media (max-width: 1100px) {
+    .producao-listagens {
+        grid-template-columns: 1fr;
+    }
+
+    .painel-historico {
+        width: 100%;
+    }
+}
+
+@media (max-width: 900px) {
+    .producao-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .graficos-producao {
+        grid-template-columns: 1fr;
+    }
+
+    .graficos-producao .grafico-container {
+        height: 190px;
+    }
+}
+
+
+/* ========================================
+   CELULARES
+======================================== */
+
+@media (max-width: 650px) {
+    .producao-conteudo {
+        padding: 16px;
+    }
+
+    .producao-cabecalho {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .producao-indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .graficos-producao {
+        grid-template-columns: 1fr;
+    }
+
+    .graficos-producao .card-grafico {
+        padding: 14px;
+    }
+
+    .graficos-producao .grafico-container {
+        height: 180px;
+    }
+
+    .producao-listagens {
+        gap: 14px;
+        margin-top: 18px;
+    }
+
+    .painel-listagem {
+        padding: 13px;
+    }
+
+    .filtros-historico-producao {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .resumo-historico-producao > div {
+        padding: 10px;
+    }
+
+    .resumo-historico-producao strong {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 650px) {
+    .lista-animais-producao {
+        max-height: 400px;
+    }
+}
+
+
+/* ========================================
+   MODAL DO EXTRATO DE ORDENHAS
+======================================== */
+
+.modal-container.modal-extrato-producao {
+    width: 94vw;
+    max-width: 900px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 14px;
+}
+
+/* Cabeçalho mais espaçado */
+
+.modal-extrato-producao .modal-header {
+    padding: 22px 28px;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.modal-extrato-producao .modal-header h3 {
+    margin: 0 0 7px;
+    color: #315b37;
+    font-size: 21px;
+}
+
+.modal-extrato-producao .modal-header p {
+    margin: 0;
+    color: #7a8678;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.modal-extrato-producao .modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    font-size: 26px;
+}
+
+.modal-extrato-producao .modal-close:hover {
+    background: #f1f5ee;
+}
+
+/* Área interna com rolagem */
+
+.modal-extrato-producao .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: calc(90vh - 145px);
+    overflow-y: auto;
+    padding: 26px 28px;
+    gap: 22px;
+}
+
+/* Identificação do animal */
+
+.extrato-identificacao {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px 24px;
+    padding: 20px;
+    border: 1px solid #e2eadf;
+    border-radius: 12px;
+    background: #f7faf5;
+}
+
+.extrato-identificacao h4 {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: #315b37;
+    font-size: 19px;
+}
+
+.extrato-identificacao div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.extrato-identificacao div span {
+    color: #7a8678;
+    font-size: 12px;
+}
+
+.extrato-identificacao div strong {
+    color: #304b34;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* Filtros de datas */
+
+.modal-extrato-producao .extrato-filtros {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: 14px;
+}
+
+.modal-extrato-producao .campo-filtro-producao label {
+    font-size: 12px;
+}
+
+.modal-extrato-producao .campo-filtro-producao input {
+    height: 42px;
+    padding: 10px 12px;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.modal-extrato-producao .extrato-filtros
+.btn-filtrar-producao {
+    min-height: 42px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* Total contabilizado */
+
+.extrato-total {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 22px 24px;
+    border: 1px solid #dcebd6;
+    border-radius: 12px;
+    background: #f0f7ec;
+}
+
+.extrato-total > span {
+    color: #52634f;
+    font-size: 13px;
+}
+
+.extrato-total > strong {
+    color: #287a32;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.extrato-total > small {
+    color: #71806d;
+    font-size: 12px;
+}
+
+/* Extrato agrupado por data */
+
+.lista-lancamentos-extrato {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.dia-extrato {
+    overflow: hidden;
+    border: 1px solid #e3e9e0;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.cabecalho-dia-extrato {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 15px 18px;
+    background: #f7faf5;
+    border-bottom: 1px solid #e3e9e0;
+}
+
+.cabecalho-dia-extrato strong {
+    color: #304b34;
+    font-size: 14px;
+}
+
+.cabecalho-dia-extrato span {
+    color: #287a32;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Lançamentos individuais */
+
+.linha-lancamento-extrato {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding: 17px 18px;
+}
+
+.linha-lancamento-extrato + .linha-lancamento-extrato {
+    border-top: 1px solid #edf0eb;
+}
+
+.icone-lancamento {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.lancamento-normal .icone-lancamento {
+    background: #e7f3e5;
+    color: #287a32;
+}
+
+.lancamento-nao-contabilizado .icone-lancamento {
+    background: #fbe9e7;
+    color: #c0392b;
+}
+
+.descricao-lancamento {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.descricao-lancamento strong {
+    color: #304b34;
+    font-size: 13px;
+}
+
+.descricao-lancamento small {
+    color: #7a8678;
+    font-size: 12px;
+}
+
+.valor-lancamento {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    text-align: right;
+}
+
+.valor-lancamento strong {
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.lancamento-normal .valor-lancamento strong {
+    color: #287a32;
+}
+
+.lancamento-nao-contabilizado .valor-lancamento strong {
+    color: #c0392b;
+}
+
+.valor-lancamento small {
+    color: #7a8678;
+    font-size: 11px;
+}
+
+/* Botão que estava sem estilo */
+
+.btn-dias-anteriores {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 46px;
+    margin-top: 4px;
+    padding: 12px 18px;
+    border: 1px solid #cfe2c7;
+    border-radius: 9px;
+    background: #f5f9f2;
+    color: #39852c;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.btn-dias-anteriores:hover {
+    background: #eaf3e5;
+    border-color: #a9c99a;
+}
+
+.btn-dias-anteriores:focus-visible {
+    outline: 2px solid #619b50;
+    outline-offset: 3px;
+}
+
+/* Rodapé */
+
+.modal-extrato-producao .modal-footer {
+    flex-shrink: 0;
+    padding: 16px 28px;
+}
+
+.modal-extrato-producao .modal-footer .btn-cancelar {
+    min-height: 38px;
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+/* Adaptação para telas menores */
+
+@media (max-width: 650px) {
+    .modal-container.modal-extrato-producao {
+        width: 96vw;
+        max-height: 94vh;
+    }
+
+    .modal-extrato-producao .modal-header {
+        padding: 18px;
+    }
+
+    .modal-extrato-producao .modal-body {
+        max-height: calc(94vh - 125px);
+        padding: 18px;
+        gap: 18px;
+    }
+
+    .extrato-identificacao {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .modal-extrato-producao .extrato-filtros {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-extrato-producao .extrato-filtros
+    .btn-filtrar-producao {
+        width: 100%;
+    }
+
+    .extrato-total {
+        padding: 18px;
+    }
+
+    .extrato-total > strong {
+        font-size: 28px;
+    }
+
+    .linha-lancamento-extrato {
+        grid-template-columns: 36px minmax(0, 1fr) auto;
+        gap: 10px;
+        padding: 14px 12px;
+    }
+
+    .icone-lancamento {
+        width: 36px;
+        height: 36px;
+    }
+
+    .valor-lancamento strong {
+        font-size: 13px;
+    }
+
+    .modal-extrato-producao .modal-footer {
+        padding: 14px 18px;
+    }
+}
+
+
+
+
+
+
+
+
+/* ========================================
+   MODAL DE CONFERÊNCIA DA ORDENHA
+======================================== */
+
+.modal-container.modal-conferencia-ordenha {
+    display: flex;
+    flex-direction: column;
+    width: min(1080px, 96vw);
+    max-width: 1080px;
+    max-height: 92vh;
+    overflow: hidden;
+    border: 1px solid #e1e8dd;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 20px 60px rgba(24, 45, 25, 0.20);
+}
+
+.modal-conferencia-ordenha > .modal-header {
+    flex-shrink: 0;
+    padding: 22px 28px;
+    border-bottom: 1px solid #e7ece4;
+    background: #fff;
+}
+
+.modal-conferencia-ordenha .modal-header h3 {
+    margin: 0 0 7px;
+    color: #294c2e;
+    font-size: 21px;
+}
+
+.modal-conferencia-ordenha .modal-header p {
+    margin: 0;
+    color: #7a8678;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.modal-conferencia-ordenha .modal-body-conferencia {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    gap: 22px;
+    padding: 24px 28px;
+    overflow-y: auto;
+    background: #fbfcfa;
+}
+
+.resumo-dados-conferencia {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.resumo-dados-conferencia .dado-conferencia {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    padding: 15px 17px;
+    border: 1px solid #e3e9e0;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.resumo-dados-conferencia .dado-conferencia small {
+    color: #7a8678;
+    font-size: 11px;
+}
+
+.resumo-dados-conferencia .dado-conferencia strong {
+    color: #304b34;
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.modal-conferencia-ordenha .lista-conferencia-ordenha {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.modal-conferencia-ordenha .titulo-lista-ordenha h4 {
+    margin: 0 0 5px;
+    color: #304b34;
+    font-size: 15px;
+}
+
+.modal-conferencia-ordenha .titulo-lista-ordenha p {
+    margin: 0;
+    color: #7a8678;
+    font-size: 12px;
+}
+
+.tabela-conferencia-ordenha {
+    width: 100%;
+    max-height: 340px;
+    overflow: auto;
+    border: 1px solid #e3e9e0;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.tabela-conferencia-ordenha table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+}
+
+.tabela-conferencia-ordenha th,
+.tabela-conferencia-ordenha td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #edf0eb;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.tabela-conferencia-ordenha th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #f2f6ef;
+    color: #52634f;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.35px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.tabela-conferencia-ordenha tbody tr:nth-child(even) {
+    background: #fcfdfb;
+}
+
+.tabela-conferencia-ordenha tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabela-conferencia-ordenha td:nth-child(3) {
+    white-space: nowrap;
+}
+
+.tabela-conferencia-ordenha .conferencia-normal {
+    color: #287a32 !important;
+    font-weight: 700;
+}
+
+.tabela-conferencia-ordenha .conferencia-nao-normal {
+    color: #bd4439 !important;
+    font-weight: 700;
+}
+
+.modal-conferencia-ordenha .resumo-sessao-ordenha {
+    gap: 14px;
+}
+
+.modal-conferencia-ordenha .total-sessao-card {
+    padding: 18px 20px;
+    border-radius: 10px;
+}
+
+.modal-conferencia-ordenha .total-sessao-card strong {
+    font-size: 28px;
+}
+
+.modal-conferencia-ordenha .total-sessao-card.aproveitavel {
+    background: #f1f7ed;
+}
+
+.modal-conferencia-ordenha .aviso-conferencia-ordenha {
+    margin: 0;
+    padding: 13px 15px;
+    border: 1px solid #e0e9d9;
+    border-radius: 8px;
+    background: #f5f8f2;
+    color: #65745f;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.modal-conferencia-ordenha .aviso-conferencia-ordenha strong {
+    color: #315b37;
+}
+
+.modal-conferencia-ordenha > .modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    gap: 12px;
+    padding: 16px 28px;
+    border-top: 1px solid #e4eae1;
+    background: #fff;
+}
+
+.modal-conferencia-ordenha .modal-footer .btn-cancelar,
+.modal-conferencia-ordenha .modal-footer .btn-salvar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 10px 17px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.modal-conferencia-ordenha .modal-footer .btn-cancelar {
+    border: 1px solid #dbe2d7;
+    background: #fff;
+    color: #52634f;
+}
+
+.modal-conferencia-ordenha .modal-footer .btn-salvar {
+    border: 1px solid #39852c;
+    background: #39852c;
+    color: #fff;
+}
+
+.modal-conferencia-ordenha .modal-footer .btn-salvar:hover {
+    border-color: #2e7024;
+    background: #2e7024;
+}
+
+/* Botão de adicionar ordenha no painel */
+
+.btn-adicionar-ordenha {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #39852c;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-adicionar-ordenha:hover {
+    background: #2e7024;
+}
+
+.btn-adicionar-ordenha span {
+    font-size: 21px;
+    line-height: 1;
+}
+
+/* Modal amplo, ocupando quase toda a tela */
+
+.modal-container.modal-ordenha-grande {
+    display: flex;
+    flex-direction: column;
+    width: 96vw;
+    max-width: 1450px;
+    height: 92vh;
+    max-height: 960px;
+    border-radius: 14px;
+}
+
+.modal-ordenha-grande .modal-header {
+    flex-shrink: 0;
+    padding: 22px 28px;
+}
+
+.modal-ordenha-grande .modal-header h3 {
+    margin: 0 0 7px;
+    color: #315b37;
+    font-size: 21px;
+}
+
+.modal-ordenha-grande .modal-header p {
+    margin: 0;
+    color: #7a8678;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.form-modal-ordenha {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.modal-ordenha-grande .modal-body-ordenha {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 24px 28px;
+    gap: 24px;
+}
+
+/* Data e período */
+
+.campos-sessao-ordenha {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+    max-width: 700px;
+}
+
+.campo-ordenha {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+.campo-ordenha label {
+    color: #52634f;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.campo-ordenha input,
+.campo-ordenha select {
+    box-sizing: border-box;
+    width: 100%;
+    height: 42px;
+       min-height: 48px;
+          box-sizing: border-box;
+    padding: 9px 12px;
+    border: 1px solid #dfe5dc;
+    border-radius: 7px;
+    background: #fff;
+    color: #304b34;
+    font: inherit;
+    font-size: 13px;
+}
+
+/* Seleção dos animais */
+
+.selecao-animais-ordenha {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+.titulo-lista-ordenha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.titulo-lista-ordenha h4 {
+    margin: 0 0 5px;
+    color: #315b37;
+    font-size: 16px;
+}
+
+.titulo-lista-ordenha p {
+    margin: 0;
+    color: #7a8678;
+    font-size: 12px;
+}
+
+.selecionar-todos-ordenha {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #39852c;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.selecionar-todos-ordenha input,
+.js-selecionar-animal {
+    width: 17px;
+    height: 17px;
+    accent-color: #39852c;
+    cursor: pointer;
+}
+
+/* Tabela interna com rolagem própria */
+
+.tabela-animais-ordenha {
+    width: 100%;
+    max-height: 390px;
+    overflow: auto;
+    border: 1px solid #e3e9e0;
+    border-radius: 10px;
+}
+
+.tabela-animais-ordenha table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabela-animais-ordenha th,
+.tabela-animais-ordenha td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #edf0eb;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.tabela-animais-ordenha th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #f5f8f2;
+    color: #52634f;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tabela-animais-ordenha tbody tr:hover {
+    background: #fafcf8;
+}
+
+.tabela-animais-ordenha tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.identificacao-animal-ordenha {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.identificacao-animal-ordenha strong {
+    color: #304b34;
+    font-size: 13px;
+}
+
+.identificacao-animal-ordenha small {
+    color: #7a8678;
+    font-size: 12px;
+}
+
+.tabela-animais-ordenha td input[type="number"],
+.tabela-animais-ordenha td select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 115px;
+    height: 38px;
+    padding: 8px 10px;
+    border: 1px solid #dfe5dc;
+    border-radius: 7px;
+    background: #fff;
+    color: #304b34;
+    font: inherit;
+    font-size: 13px;
+}
+
+.tabela-animais-ordenha td input:disabled,
+.tabela-animais-ordenha td select:disabled {
+    background: #f3f5f2;
+    color: #8a9587;
+    cursor: not-allowed;
+}
+
+.sem-animais-ordenha {
+    padding: 25px !important;
+    color: #7a8678;
+    text-align: center;
+}
+
+/* Totais da sessão */
+
+.resumo-sessao-ordenha {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.total-sessao-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    border: 1px solid #e3e9e0;
+    border-radius: 12px;
+    background: #f8faf7;
+}
+
+.total-sessao-card span {
+    color: #52634f;
+    font-size: 13px;
+}
+
+.total-sessao-card strong {
+    color: #315b37;
+    font-size: 28px;
+}
+
+.total-sessao-card small {
+    color: #7a8678;
+    font-size: 12px;
+}
+
+.total-sessao-card.aproveitavel {
+    border-color: #d5e8cf;
+    background: #f0f7ec;
+}
+
+.total-sessao-card.aproveitavel strong {
+    color: #287a32;
+}
+
+/* Rodapé permanece visível */
+
+.modal-ordenha-grande .modal-footer {
+    flex-shrink: 0;
+    padding: 16px 28px;
+}
+
+/* Adaptação para celulares */
+
+@media (max-width: 700px) {
+    .modal-container.modal-conferencia-ordenha {
+        width: 96vw;
+        max-height: 94vh;
+    }
+
+    .modal-conferencia-ordenha > .modal-header,
+    .modal-conferencia-ordenha .modal-body-conferencia {
+        padding: 17px;
+    }
+
+    .resumo-dados-conferencia {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .resumo-dados-conferencia .dado-conferencia {
+        padding: 12px 14px;
+    }
+
+    .modal-conferencia-ordenha .resumo-sessao-ordenha {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-conferencia-ordenha > .modal-footer {
+        flex-wrap: wrap;
+        padding: 13px 17px;
+    }
+
+    .modal-conferencia-ordenha .modal-footer .btn-cancelar,
+    .modal-conferencia-ordenha .modal-footer .btn-salvar {
+        flex: 1 1 auto;
+    }
+
+    .modal-container.modal-ordenha-grande {
+        width: 97vw;
+        height: 94vh;
+        max-height: 94vh;
+    }
+
+    .modal-ordenha-grande .modal-header,
+    .modal-ordenha-grande .modal-body-ordenha {
+        padding: 17px;
+    }
+
+    .campos-sessao-ordenha,
+    .resumo-sessao-ordenha {
+        grid-template-columns: 1fr;
+    }
+
+    .titulo-lista-ordenha {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .tabela-animais-ordenha {
+        max-height: 340px;
+    }
+
+    .tabela-animais-ordenha table {
+        min-width: 610px;
+    }
+
+    .total-sessao-card {
+        padding: 15px;
+    }
+
+    .total-sessao-card strong {
+        font-size: 24px;
+    }
+
+    .modal-ordenha-grande .modal-footer {
+        padding: 14px 17px;
+    }
+}
+
+
+
+/* Pesquisa de animais dentro do modal de ordenha */
+
+.pesquisa-ordenha {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid #dfe5dc;
+    border-radius: 8px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.pesquisa-ordenha:focus-within {
+    border-color: #619b50;
+    box-shadow: 0 0 0 3px rgba(97, 155, 80, 0.12);
+}
+
+.icone-pesquisa-ordenha {
+    flex-shrink: 0;
+    color: #7a8678;
+    font-size: 16px;
+}
+
+.pesquisa-ordenha input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 11px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #304b34;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.pesquisa-ordenha input::placeholder {
+    color: #9aa397;
+}
+
+.limpar-pesquisa-ordenha {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #7a8678;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.limpar-pesquisa-ordenha:hover {
+    background: #f1f5ee;
+    color: #315b37;
+}
+
+
+
+
+

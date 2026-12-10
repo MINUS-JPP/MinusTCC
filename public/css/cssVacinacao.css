@@ -1,0 +1,862 @@
+/* Estrutura principal da tela de vacinação */
+.vacinacao-conteudo {
+    width: 100%;
+    min-width: 0;
+    padding: 24px 24px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    color: #1f2937;
+}
+
+.vacinacao-conteudo h1,
+.vacinacao-conteudo h2,
+.vacinacao-conteudo p {
+    margin: 0;
+}
+
+.vacinacao-cabecalho-pagina {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.vacinacao-cabecalho-pagina h1 {
+    margin-bottom: 6px;
+    color: #25382b;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.vacinacao-cabecalho-pagina p,
+.vac-painel-cabecalho p {
+    color: #7a827b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.vacinacao-acoes-topo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.vac-botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 41px;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.vac-botao:focus-visible,
+.vac-botao-mini:focus-visible,
+.vac-modal-fechar:focus-visible {
+    outline: 3px solid rgba(35, 122, 35, .2);
+    outline-offset: 2px;
+}
+
+.vac-botao:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.vac-botao-principal {
+    color: #fff;
+    background: #16a34a;
+    border-color: #16a34a;
+}
+
+.vac-botao-principal:hover:not(:disabled) {
+    background: #13833d;
+    border-color: #13833d;
+}
+
+.vac-botao-secundario {
+    color: #2f6840;
+    background: #fff;
+    border-color: #cbd8cc;
+}
+
+.vac-botao-secundario:hover:not(:disabled) {
+    background: #f1f7f0;
+    border-color: #a9c6a9;
+}
+
+.vac-mensagem {
+    padding: 13px 16px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.vac-mensagem-sucesso {
+    color: #236238;
+    background: #eef8ef;
+    border-color: #cfe8d2;
+}
+
+.vac-mensagem-erro {
+    color: #963737;
+    background: #fff1f1;
+    border-color: #f1cece;
+}
+
+/* Cards de resumo */
+.vac-resumo {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.vac-indicador {
+    min-width: 0;
+    min-height: 126px;
+    padding: 17px 19px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    background: #fff;
+    border: 1px solid #e4e8e4;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .035);
+}
+
+.vac-indicador-label {
+    color: #707a72;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.vac-indicador strong {
+    color: #294b35;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+}
+
+.vac-indicador-apoio {
+    color: #879087;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+
+
+
+
+/* Painéis de alerta e itens próximos */
+.vac-alertas-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.vac-alerta-card {
+    min-width: 0;
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid #e4e8e4;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .035);
+}
+
+.vac-alerta-lista {
+    max-height: 300px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 8px;
+}
+
+/* Personalização da barra de rolagem */
+.vac-alerta-lista::-webkit-scrollbar {
+    width: 7px;
+}
+
+.vac-alerta-lista::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.vac-alerta-lista::-webkit-scrollbar-thumb {
+    background: #a5a5a5;
+    border-radius: 10px;
+}
+
+.vac-alerta-lista::-webkit-scrollbar-thumb:hover {
+    background: #777;
+}
+
+
+
+.vac-alerta-titulo,
+.vac-alerta-titulo > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.vac-alerta-titulo {
+    justify-content: space-between;
+}
+
+.vac-alerta-titulo h2 {
+    color: #2d3e31;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.vac-alerta-simbolo {
+    width: 27px;
+    height: 27px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    color: #8a591e;
+    background: #fff0dc;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.vac-alerta-chegando .vac-alerta-simbolo {
+    color: #28653a;
+    background: #e7f4e8;
+}
+
+.vac-alerta-contador {
+    min-width: 29px;
+    min-height: 29px;
+    padding: 5px 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    color: #89531d;
+    background: #fff0dc;
+    font-size: 12px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+}
+
+.vac-alerta-chegando .vac-alerta-contador {
+    color: #28653a;
+    background: #e7f4e8;
+}
+
+.vac-alerta-descricao {
+    margin-top: 7px !important;
+    color: #7c857d;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.vac-alerta-lista {
+    display: flex;
+    flex-direction: column;
+    margin-top: 12px;
+}
+
+.vac-alerta-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 11px 0;
+    border-top: 1px solid #edf0ed;
+}
+
+.vac-alerta-item > div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.vac-alerta-item strong {
+    color: #344439;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.vac-alerta-item span,
+.vac-alerta-item time {
+    color: #7d867e;
+    font-size: 11px;
+    padding-right: 32px;
+    line-height: 1.45;
+}
+
+.vac-alerta-item time {
+    flex: 0 0 auto;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.vac-alerta-vazio {
+    margin-top: 13px;
+    padding: 14px;
+    color: #6c796e;
+    background: #f8faf7;
+    border: 1px dashed #dbe4da;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+/* Painéis e tabelas */
+.vac-painel {
+    min-width: 0;
+    width: 100%;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e4e8e4;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .035);
+}
+
+.vac-painel-cabecalho {
+    padding: 21px 23px 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.vac-painel-cabecalho h2 {
+    margin-bottom: 5px;
+    color: #26392c;
+    font-size: 17px;
+    font-weight: 700;
+}
+.vac-tabela-container {
+    max-height: 400px;
+    overflow-y: auto;
+    overflow-x: auto;
+}
+
+
+.vac-tabela thead {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background-color: #fff;
+}
+.vac-tabela-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.vac-tabela-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.vac-tabela-container::-webkit-scrollbar-thumb {
+    background: #a5a5a5;
+    border-radius: 10px;
+}
+
+.vac-tabela-container::-webkit-scrollbar-thumb:hover {
+    background: #777;
+}
+
+
+
+
+
+.vac-pesquisa {
+    width: min(100%, 290px);
+}
+
+.vac-pesquisa input {
+    width: 100%;
+    min-height: 40px;
+    padding: 10px 12px;
+    color: #374151;
+    background: #fff;
+    border: 1px solid #d5dcd5;
+    border-radius: 7px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.vac-pesquisa input:focus {
+    border-color: #3f8050;
+    box-shadow: 0 0 0 3px rgba(47, 112, 59, .1);
+}
+
+.vac-tabela-container {
+    width: 100%;
+    overflow-x: auto;
+    border-top: 1px solid #edf0ed;
+}
+
+.vac-tabela {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+    font-size: 12px;
+}
+
+.vac-tabela th,
+.vac-tabela td {
+    padding: 14px 16px;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid #edf0ed;
+}
+
+.vac-tabela th {
+    color: #58645a;
+    background: #f8faf7;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.vac-tabela td {
+    color: #5c665d;
+}
+
+.vac-tabela tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.vac-tabela tbody tr:hover:not(:has(.vac-vazio)) {
+    background: #fbfdfb;
+}
+
+.vac-tabela td strong {
+    display: block;
+    color: #2d382f;
+    font-weight: 650;
+}
+
+.vac-tabela td small {
+    display: block;
+    margin-top: 4px;
+    color: #879087;
+    font-size: 11px;
+    line-height: 1.4;
+    white-space: normal;
+    max-width: 300px;
+}
+
+.vac-numero-estoque {
+    color: #2f5138 !important;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.vac-numero-estoque span,
+.vac-tabela td > span:not(.vac-status) {
+    color: #7e877e;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.vac-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 25px;
+    padding: 5px 9px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.vac-status-normal {
+    color: #28633a;
+    background: #edf6ed;
+    border-color: #d5e8d4;
+}
+
+.vac-status-baixo,
+.vac-status-atrasada {
+    color: #b60000;
+    background: #fff4e8;
+    border-color: #f2dcc2;
+}
+
+.vac-status-esgotado,
+.vac-status-cancelada {
+    color: #6b7280;
+    background: #eef0f2;
+    border-color: #dce0e4;
+}
+
+.vac-status-pendente {
+    color: #4a627b;
+    background: #edf4fb;
+    border-color: #d4e3f2;
+}
+
+.vac-vazio {
+    padding: 25px !important;
+    color: #7b857c !important;
+    text-align: center !important;
+    white-space: normal;
+}
+
+.vac-acoes-linha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.vac-acoes-linha form {
+    margin: 0;
+}
+
+.vac-botao-mini {
+    min-height: 32px;
+    padding: 7px 9px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 650;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.vac-botao-aplicar {
+    color: #fff;
+    background: #169b48;
+}
+
+.vac-botao-aplicar:hover {
+    background: #117e3a;
+}
+
+.vac-botao-cancelar {
+    color: #5f6760;
+    background: #fff;
+    border-color: #d5dcd5;
+}
+
+.vac-botao-cancelar:hover {
+    background: #f4f6f4;
+}
+
+.vac-acao-finalizada {
+    color: #9aa19a;
+}
+
+.vac-nota-listagem {
+    padding: 12px 18px;
+    color: #7a847b;
+    font-size: 11px;
+}
+
+.vac-texto-acessivel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+/* Modais da vacinação */
+.vac-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+    background: rgba(20, 35, 24, .48);
+}
+
+.vac-modal-overlay.ativo {
+    display: flex;
+}
+
+.vac-modal {
+    width: min(100%, 610px);
+    max-height: calc(100vh - 40px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e1e7e1;
+    border-radius: 13px;
+    box-shadow: 0 18px 55px rgba(0, 0, 0, .2);
+}
+
+.vac-modal-cabecalho,
+.vac-modal-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 19px 22px;
+    background: #fff;
+}
+
+.vac-modal-cabecalho {
+    border-bottom: 1px solid #e8ece8;
+}
+
+.vac-modal-cabecalho h2 {
+    color: #283a2d;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.vac-modal-cabecalho p {
+    margin-top: 5px;
+    color: #7c857d;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.vac-modal-fechar {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 7px;
+    color: #5c665e;
+    background: #f3f5f3;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.vac-modal-fechar:hover {
+    background: #e7ece7;
+}
+
+.vac-modal form {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.vac-modal-corpo {
+    min-height: 0;
+    padding: 20px 22px;
+    overflow-y: auto;
+}
+
+.vac-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 15px;
+}
+
+.vac-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 17px;
+    min-width: 0;
+}
+
+.vac-campo label {
+    color: #374151;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.vac-campo input,
+.vac-campo select,
+.vac-campo textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 41px;
+    padding: 10px 11px;
+    color: #374151;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.vac-campo textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.vac-campo input:focus,
+.vac-campo select:focus,
+.vac-campo textarea:focus {
+    border-color: #3f8050;
+    box-shadow: 0 0 0 3px rgba(47, 112, 59, .1);
+}
+
+.vac-campo small {
+    color: #7b857c;
+    font-size: 10px;
+    line-height: 1.45;
+}
+
+.vac-aviso-form {
+    margin-bottom: 15px !important;
+    padding: 11px 13px;
+    color: #785d2b;
+    background: #fff8eb;
+    border: 1px solid #f0e1bf;
+    border-radius: 7px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.vac-modal-rodape {
+    justify-content: flex-end;
+    border-top: 1px solid #e8ece8;
+}
+
+@media (max-width: 1200px) {
+    .vac-resumo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .vacinacao-cabecalho-pagina {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .vacinacao-acoes-topo {
+        justify-content: flex-start;
+    }
+
+    .vac-alertas-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .vacinacao-conteudo {
+        padding: 16px 13px 24px;
+        gap: 15px;
+    }
+
+    .vacinacao-cabecalho-pagina h1 {
+        font-size: 21px;
+    }
+
+    .vacinacao-acoes-topo {
+        width: 100%;
+    }
+
+    .vacinacao-acoes-topo .vac-botao {
+        flex: 1 1 145px;
+    }
+
+    .vac-resumo {
+        gap: 10px;
+    }
+
+    .vac-indicador {
+        min-height: 117px;
+        padding: 13px;
+        border-radius: 9px;
+    }
+
+    .vac-indicador strong {
+        font-size: 24px;
+    }
+
+    .vac-indicador-label {
+        font-size: 11px;
+    }
+
+    .vac-alerta-card {
+        padding: 15px 13px;
+    }
+
+    .vac-alerta-item {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .vac-alerta-item time {
+        text-align: left;
+    }
+
+    .vac-painel-cabecalho {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 17px 14px;
+    }
+
+    .vac-pesquisa {
+        width: 100%;
+    }
+
+    .vac-tabela th,
+    .vac-tabela td {
+        padding: 12px;
+    }
+
+    .vac-modal-overlay {
+        align-items: flex-start;
+        padding: 10px;
+    }
+
+    .vac-modal {
+        max-height: calc(100vh - 20px);
+        border-radius: 10px;
+    }
+
+    .vac-modal-cabecalho,
+    .vac-modal-rodape {
+        padding: 15px;
+    }
+
+    .vac-modal-corpo {
+        padding: 16px 15px;
+    }
+
+    .vac-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vac-botao,
+    .vac-pesquisa input,
+    .vac-campo input,
+    .vac-campo select,
+    .vac-campo textarea {
+        transition: none;
+    }
+}

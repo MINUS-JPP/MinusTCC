@@ -1,0 +1,265 @@
+/* ==========================================
+   MINUS | Recuperação de senha
+   Estilo próprio, sem afetar as outras páginas
+========================================== */
+:root {
+    --verde-escuro: #123f29;
+    --verde: #438d18;
+    --verde-claro: #f0f7eb;
+    --texto: #1e2c23;
+    --cinza: #6b7b71;
+    --borda: #dce5da;
+    /* Mesma tipografia da página de login */
+    --fonte-corpo: Arial, Helvetica, sans-serif;
+    --fonte-titulo: 'Fredoka', Arial, Helvetica, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { min-height: 100%; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--texto);
+    font-family: var(--fonte-corpo);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; }
+a { color: inherit; }
+
+.recuperacao-layout {
+    display: grid;
+    grid-template-columns: minmax(340px, 44%) minmax(0, 56%);
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+/* Lado esquerdo: fotografia e identidade */
+.recuperacao-visual {
+    position: relative;
+    isolation: isolate;
+    min-height: 100%;
+    background-image:
+        linear-gradient(0deg, rgba(9, 49, 28, .93), rgba(13, 61, 34, .53) 58%, rgba(12, 55, 32, .26)),
+        url('../img/FundoVacaCadastro2.png');
+    background-size: cover;
+    background-position: 35% center;
+}
+.recuperacao-visual::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(10, 48, 26, .13), transparent 65%);
+}
+.recuperacao-visual-conteudo {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 42px clamp(28px, 5vw, 74px) 38px;
+}
+.marca-lateral { align-self: flex-start; display: inline-flex; align-items: center; }
+.marca-lateral img {
+    display: block;
+    width: clamp(138px, 15vw, 197px);
+    height: auto;
+    max-height: 82px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+.recuperacao-visual-texto { max-width: 490px; padding: 42px 0 68px; }
+.recuperacao-selo {
+    display: inline-flex;
+    gap: 9px;
+    align-items: center;
+    color: #e0f7da;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+.recuperacao-ponto { width: 8px; height: 8px; border-radius: 50%; background: #a2db65; }
+.recuperacao-visual h2 {
+    color: #fff;
+    /* Como o texto de destaque do lado esquerdo do login */
+    font-family: var(--fonte-corpo);
+    font-size: clamp(34px, 3.6vw, 57px);
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: -.8px;
+    margin: 20px 0 15px;
+}
+.recuperacao-visual-texto p {
+    color: rgba(255, 255, 255, .83);
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
+    max-width: 360px;
+}
+.recuperacao-visual-rodape { color: rgba(255, 255, 255, .78); font-size: 12px; }
+
+/* Lado direito: formulário */
+.recuperacao-painel { background: #fff; display: flex; min-width: 0; }
+.recuperacao-painel-interno {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 840px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 43px clamp(27px, 6.2vw, 102px) 30px;
+    margin-inline: auto;
+}
+.recuperacao-voltar {
+    width: max-content;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #47614e;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: color .2s ease;
+}
+.recuperacao-voltar:hover { color: var(--verde); }
+.recuperacao-voltar svg { width: 19px; height: 19px; }
+.marca-mobile { display: none; }
+.recuperacao-conteudo {
+    width: 100%;
+    max-width: 465px;
+    margin: auto;
+    padding: 58px 0;
+}
+.recuperacao-icone {
+    width: 62px;
+    height: 62px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: var(--verde-claro);
+    border: 1px solid #e1efd8;
+    color: var(--verde);
+    margin-bottom: 28px;
+}
+.recuperacao-icone svg { width: 29px; height: 29px; }
+.recuperacao-etapa { color: #3b7f26; font-size: 11px; letter-spacing: 1.8px; font-weight: 800; }
+.recuperacao-conteudo h1 {
+    margin: 10px 0 14px;
+    /* Mesmo título Fredoka 700 do formulário de login */
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    letter-spacing: -.8px;
+    line-height: 1.12;
+    font-size: clamp(32px, 3.6vw, 46px);
+    color: var(--verde-escuro);
+}
+.recuperacao-descricao { font-size: 14px; color: var(--cinza); line-height: 1.75; margin: 0 0 32px; }
+.recuperacao-alerta {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    border: 1px solid #cfe4c3;
+    background: #f3f9ee;
+    border-radius: 11px;
+    color: #2e6321;
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 14px 15px;
+    margin-bottom: 26px;
+}
+.recuperacao-alerta svg { flex: 0 0 19px; width: 19px; height: 19px; margin-top: 1px; }
+.recuperacao-form label { display: block; font-size: 13px; font-weight: 700; color: #33473a; margin-bottom: 10px; }
+.recuperacao-campo { position: relative; }
+.recuperacao-campo > svg {
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    color: #8a9e90;
+    pointer-events: none;
+}
+.recuperacao-campo input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 54px;
+    padding: 0 17px 0 47px;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    background: #fff;
+    color: #24432e;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+.recuperacao-campo input::placeholder { color: #a2afa6; }
+.recuperacao-campo input:hover { border-color: #a8c6a7; }
+.recuperacao-campo input:focus { border-color: var(--verde); box-shadow: 0 0 0 4px rgba(67,141,24,.11); }
+.recuperacao-enviar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 52px;
+    margin-top: 17px;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 10px;
+    color: white;
+    background: var(--verde);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(67, 141, 24, .15);
+    transition: background-color .2s, transform .2s;
+}
+.recuperacao-enviar:hover { background: #327012; transform: translateY(-1px); }
+.recuperacao-enviar:active { transform: translateY(0); }
+.recuperacao-enviar:focus-visible, .recuperacao-voltar:focus-visible {
+    outline: 3px solid rgba(67, 141, 24, .5);
+    outline-offset: 3px;
+}
+.recuperacao-enviar svg { width: 18px; height: 18px; }
+.recuperacao-informacao {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 21px 0 0;
+    margin-top: 27px;
+    border-top: 1px solid #edf1ec;
+}
+.recuperacao-informacao svg { flex: 0 0 21px; width: 21px; height: 21px; color: #7d9e78; }
+.recuperacao-informacao p { font-size: 12px; line-height: 1.7; color: #829187; margin: 0; }
+.recuperacao-rodape { margin: 0; color: #9aa99e; font-size: 11px; }
+
+@media (max-width: 860px) {
+    .recuperacao-layout { grid-template-columns: minmax(0, 1fr); }
+    .recuperacao-visual { display: none; }
+    .recuperacao-painel-interno { max-width: 670px; padding: 27px 28px 24px; }
+    .marca-mobile { display: block; width: 135px; height: auto; object-fit: contain; margin-top: 25px; }
+    .recuperacao-conteudo { padding: 45px 0 60px; }
+}
+@media (max-width: 480px) {
+    .recuperacao-painel-interno { padding: 22px 22px 20px; }
+    .recuperacao-conteudo { padding: 44px 0; }
+    .recuperacao-icone { margin-bottom: 23px; width: 57px; height: 57px; }
+    .recuperacao-descricao { margin-bottom: 26px; }
+    .recuperacao-rodape { text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+/* Formulário de redefinição de senha */
+.pagina-redefinir-senha { display:grid; place-items:center; padding:24px; background:#f3f7f2; }
+.pagina-redefinir-senha .container { width:min(100%,440px); padding:32px; background:white; border:1px solid #dce5da; border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.06); }
+.pagina-redefinir-senha h2 { margin:0 0 22px; }
+.pagina-redefinir-senha .form-group { display:grid; gap:7px; margin-bottom:16px; }
+.pagina-redefinir-senha input { padding:12px; width:100%; border:1px solid #b7c8b8; border-radius:7px; }
+.pagina-redefinir-senha button { background:#27743a; color:#fff; border:0; border-radius:7px; padding:12px 16px; cursor:pointer; width:100%; }
+.pagina-redefinir-senha .alert { padding:12px; margin-bottom:14px; border-radius:7px; background:#eaf3e8; }
+.pagina-redefinir-senha p { text-align:center; }

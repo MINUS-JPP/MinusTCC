@@ -1,0 +1,1013 @@
+/* ==========================================================
+   ESTOQUE — CONTEÚDO PRINCIPAL
+   Mantém o padrão visual das páginas do MinusTCC.
+   ========================================================== */
+
+.estoque-conteudo {
+    width: 100%;
+    min-width: 0;
+    padding: 24px 32px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    color: #1f2937;
+}
+
+.estoque-acoes {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+.estoque-conteudo h2,
+.estoque-conteudo h3,
+.estoque-conteudo p {
+    margin: 0;
+}
+
+.estoque-conteudo h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.estoque-conteudo h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.estoque-conteudo p {
+    color: #6b7280;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   RESUMO DO ESTOQUE
+   Indicadores compactos, seguindo o padrão de Bovinos.
+   ========================================================== */
+
+.estoque-resumo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+.estoque-indicador {
+    min-width: 0;
+    padding: 17px 20px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.estoque-indicador-label {
+    display: block;
+    margin-bottom: 9px;
+    color: #6b7280;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.estoque-indicador-valor {
+    display: block;
+    color: #294b35;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   PAINEL PRINCIPAL
+   Área branca onde ficam as fichas e os produtos.
+   ========================================================== */
+
+.estoque-painel {
+    width: 100%;
+    min-width: 0;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.estoque-painel-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 24px 20px;
+}
+
+.estoque-painel-cabecalho h2 {
+    margin-bottom: 5px;
+}
+
+
+/* ==========================================================
+   FICHAS DE CATEGORIAS
+   As categorias funcionam como abas clicáveis.
+   ========================================================== */
+
+.estoque-fichas {
+    display: flex;
+    align-items: flex-end;
+    gap: 7px;
+    padding: 13px 20px 0;
+    border-bottom: 1px solid #dfe5dc;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #bdcabb transparent;
+}
+
+.estoque-ficha-movimentacoes {
+    margin-left: auto;
+}
+
+/* Cada link é uma ficha. */
+
+.estoque-ficha {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    max-width: 250px;
+    margin-bottom: -1px;
+    padding: 11px 15px 10px;
+    background-color: #f3f5f2;
+    border: 1px solid #dfe5dc;
+    border-bottom-color: #dfe5dc;
+    border-radius: 9px 9px 0 0;
+    color: #566354;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease;
+}
+
+/* Pequena lingueta decorativa no topo da ficha. */
+
+.estoque-ficha::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 15px;
+    width: 25px;
+    height: 5px;
+    background-color: #dfe5dc;
+    border-radius: 4px 4px 0 0;
+    transition: background-color 0.18s ease;
+}
+
+/* Contador de produtos da categoria. */
+
+.estoque-ficha-contagem {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 23px;
+    min-height: 23px;
+    padding: 2px 6px;
+    background-color: #e5e9e2;
+    border-radius: 6px;
+    color: #52614f;
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Passar o cursor destaca a ficha, sem alterar a página inteira. */
+
+.estoque-ficha:hover {
+    background-color: #e9eee6;
+    border-color: #c7d3c1;
+    color: #294b35;
+}
+
+.estoque-ficha:hover::before {
+    background-color: #b9c9b3;
+}
+
+/* A categoria selecionada se conecta visualmente ao painel branco. */
+
+.estoque-ficha.ativa {
+    z-index: 1;
+    background-color: #ffffff;
+    border-color: #cbd8c6;
+    border-bottom-color: #ffffff;
+    color: #28633a;
+    font-weight: 700;
+}
+
+.estoque-ficha.ativa::before {
+    background-color: #4f8756;
+}
+
+.estoque-ficha.ativa .estoque-ficha-contagem {
+    background-color: #e0eddd;
+    color: #285c35;
+}
+
+.estoque-ficha:focus-visible {
+    outline: 3px solid rgba(47, 112, 59, 0.3);
+    outline-offset: 2px;
+}
+
+
+/* ==========================================================
+   CONTEÚDO INTERNO DA FICHA
+   Cabeçalho da lista, pesquisa e filtros.
+   ========================================================== */
+
+.estoque-listagem {
+    min-width: 0;
+    padding: 23px 24px 24px;
+}
+
+.estoque-listagem-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.estoque-listagem-cabecalho h3 {
+    margin-bottom: 5px;
+}
+
+.estoque-listagem-cabecalho p {
+    font-size: 12px;
+}
+
+
+/* ==========================================================
+   PESQUISA E FILTROS
+   Campos alinhados e adaptáveis ao espaço disponível.
+   ========================================================== */
+
+.estoque-filtros {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 21px;
+}
+
+.estoque-campo-pesquisa,
+.estoque-campo-status,
+.estoque-campo-data {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.estoque-campo-pesquisa {
+    flex: 1 1 240px;
+}
+
+.estoque-campo-data {
+    flex: 0 1 155px;
+}
+
+.estoque-campo-data > span {
+    color: #6b7280;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.estoque-filtros input,
+.estoque-filtros select {
+    width: 100%;
+    min-width: 0;
+    min-height: 41px;
+    padding: 10px 12px;
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    color: #374151;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.estoque-filtros input::placeholder {
+    color: #9ca3af;
+}
+
+.estoque-filtros input:focus,
+.estoque-filtros select:focus {
+    border-color: #3f8050;
+    box-shadow: 0 0 0 3px rgba(47, 112, 59, 0.12);
+}
+
+.estoque-botao-filtrar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-height: 41px;
+    padding: 10px 17px;
+    background-color: #16a34a;
+    border: 1px solid #16a34a;
+    border-radius: 7px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease;
+}
+
+.estoque-botao-filtrar:hover {
+    background-color: #137f3a;
+    border-color: #169645;
+}
+
+.estoque-botao-filtrar:focus-visible {
+    outline: 3px solid rgba(47, 112, 59, 0.25);
+    outline-offset: 2px;
+}
+
+.estoque-limpar-filtros {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 41px;
+    padding: 8px 4px;
+    color: #526b55;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.estoque-limpar-filtros:hover {
+    color: #1c661c;
+    text-decoration: underline;
+}
+
+.estoque-limpar-filtros:focus-visible {
+    outline: 2px solid #3f8050;
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+/* A classe oculta visualmente o texto, mantendo-o para leitores de tela. */
+
+.estoque-texto-acessivel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* ==========================================================
+   TABELA DE PRODUTOS
+   Mantém as colunas legíveis e permite rolagem horizontal.
+   ========================================================== */
+
+.estoque-tabela-container {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.estoque-tabela {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: #ffffff;
+    font-size: 13px;
+}
+
+.estoque-tabela th,
+.estoque-tabela td {
+    padding: 13px 14px;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+}
+
+.estoque-tabela th {
+    background-color: #f8faf7;
+    color: #4b5563;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.estoque-tabela td {
+    color: #4b5563;
+}
+
+.estoque-tabela tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.estoque-tabela tbody tr:hover {
+    background-color: #fafcf9;
+}
+
+.estoque-tabela .estoque-produto-nome {
+    color: #1f2937;
+    font-weight: 600;
+}
+
+/* Situação do estoque: indicação compacta, sem exagero visual. */
+
+.estoque-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 25px;
+    padding: 5px 9px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.estoque-status-normal {
+    background-color: #edf6ed;
+    border-color: #d5e8d4;
+    color: #28633a;
+}
+
+.estoque-status-baixo {
+    background-color: #fff4e8;
+    border-color: #f2dcc2;
+    color: #92551c;
+}
+
+/* Estado vazio da tabela. */
+
+.estoque-tabela .estoque-sem-resultados {
+    height: 100px;
+    padding: 24px;
+    color: #6b7280;
+    text-align: center;
+    white-space: normal;
+}
+
+
+/* ==========================================================
+   HISTÓRICO DE MOVIMENTAÇÕES POR DIA
+   ========================================================== */
+
+.estoque-historico-dias {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.estoque-dia-movimentacoes {
+    overflow: hidden;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 9px;
+}
+
+.estoque-dia-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 16px;
+    background-color: #f8faf7;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.estoque-dia-cabecalho h4 {
+    margin: 0;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.estoque-dia-cabecalho > span {
+    color: #6b7280;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.estoque-dia-lista {
+    display: flex;
+    flex-direction: column;
+}
+
+.estoque-movimentacao-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 16px;
+    border-bottom: 1px solid #edf0ed;
+}
+
+.estoque-movimentacao-item:last-child {
+    border-bottom: none;
+}
+
+.estoque-movimentacao-detalhes {
+    flex: 1;
+    min-width: 0;
+}
+
+.estoque-movimentacao-hora {
+    display: block;
+    margin-bottom: 5px;
+    color: #6b7280;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+.estoque-movimentacao-principal {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.estoque-movimentacao-principal .estoque-produto-nome {
+    color: #1f2937;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.estoque-movimentacao-observacoes {
+    margin-top: 6px !important;
+    color: #6b7280;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.estoque-movimentacao-etiqueta {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.estoque-movimentacao-entrada {
+    background-color: #edf7ef;
+    border-color: #d2e8d6;
+    color: #23743a;
+}
+
+.estoque-movimentacao-saida {
+    background-color: #fff0f0;
+    border-color: #f2d0d0;
+    color: #bd3030;
+}
+
+.estoque-movimentacao-descarte {
+    background-color: #fff5e8;
+    border-color: #f1dfc4;
+    color: #99601c;
+}
+
+.estoque-valor-movimentacao {
+    flex: 0 0 auto;
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.estoque-valor-entrada {
+    color: #23803d;
+}
+
+.estoque-valor-saida {
+    color: #c53030;
+}
+
+.estoque-valor-descarte {
+    color: #a66a19;
+}
+
+.estoque-historico-dias > .estoque-sem-resultados {
+    padding: 28px 18px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    color: #6b7280;
+    font-size: 13px;
+    text-align: center;
+}
+
+
+/* ==========================================================
+   MENSAGENS E ERROS
+   ========================================================== */
+
+.estoque-mensagem-erro {
+    padding: 14px 16px;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    color: #991b1b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   RESPONSIVIDADE — TABLETS
+   ========================================================== */
+
+@media (max-width: 1024px) {
+    .estoque-conteudo {
+        padding: 22px 20px 28px;
+        gap: 18px;
+    }
+
+    .estoque-painel-cabecalho {
+        padding: 20px;
+    }
+
+    .estoque-fichas {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .estoque-listagem {
+        padding: 20px;
+    }
+
+    .estoque-campo-pesquisa {
+        flex-basis: 200px;
+    }
+
+    .estoque-campo-status {
+        flex-basis: 180px;
+    }
+}
+
+
+/* ==========================================================
+   RESPONSIVIDADE — CELULARES
+   Mantém as fichas em linha com rolagem horizontal.
+   ========================================================== */
+
+@media (max-width: 600px) {
+    .estoque-conteudo {
+        padding: 16px 14px 24px;
+        gap: 16px;
+    }
+
+    .estoque-resumo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .estoque-indicador {
+        padding: 13px;
+        border-radius: 9px;
+    }
+
+    .estoque-indicador-label {
+        min-height: 30px;
+        margin-bottom: 6px;
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    .estoque-indicador-valor {
+        font-size: 23px;
+    }
+
+    .estoque-painel {
+        border-radius: 10px;
+    }
+
+    .estoque-painel-cabecalho {
+        padding: 17px 15px;
+    }
+
+    .estoque-painel-cabecalho h2 {
+        font-size: 18px;
+    }
+
+    .estoque-painel-cabecalho p {
+        font-size: 12px;
+    }
+
+    .estoque-fichas {
+        gap: 6px;
+        padding: 12px 12px 0;
+    }
+
+    .estoque-ficha {
+        max-width: 210px;
+        min-height: 41px;
+        gap: 7px;
+        padding: 10px 12px 9px;
+        font-size: 11px;
+    }
+
+    .estoque-ficha-contagem {
+        min-width: 21px;
+        min-height: 21px;
+        font-size: 10px;
+    }
+
+    .estoque-listagem {
+        padding: 18px 13px;
+    }
+
+    .estoque-listagem-cabecalho {
+        margin-bottom: 15px;
+    }
+
+    .estoque-listagem-cabecalho h3 {
+        font-size: 15px;
+    }
+
+    .estoque-filtros {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 11px;
+        margin-bottom: 17px;
+    }
+
+    .estoque-campo-pesquisa,
+    .estoque-campo-status {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .estoque-filtros input,
+    .estoque-filtros select {
+        min-height: 43px;
+    }
+
+    .estoque-botao-filtrar {
+        width: 100%;
+        min-height: 43px;
+    }
+
+    .estoque-limpar-filtros {
+        justify-self: start;
+        min-height: 32px;
+    }
+
+    .estoque-tabela th,
+    .estoque-tabela td {
+        padding: 12px;
+    }
+
+
+    .estoque-campo-data {
+    width: 100%;
+    min-width: 0;
+}
+
+.estoque-dia-cabecalho {
+    padding: 12px;
+}
+
+.estoque-movimentacao-item {
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 12px;
+}
+
+.estoque-valor-movimentacao {
+    max-width: 125px;
+    font-size: 12px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+}
+
+
+/* ==========================================================
+   ACESSIBILIDADE — REDUÇÃO DE MOVIMENTO
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .estoque-ficha,
+    .estoque-ficha::before,
+    .estoque-ficha-contagem,
+    .estoque-filtros input,
+    .estoque-filtros select,
+    .estoque-botao-filtrar {
+        transition: none;
+    }
+}
+
+
+/* Espaçamento entre os campos do modal */
+.campo-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 18px;
+}
+
+/* Textos dos campos */
+.campo-modal label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+/* Caixinhas de escrita e escolha */
+.campo-modal input,
+.campo-modal select,
+.campo-status select {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+
+    font-family: inherit;
+    font-size: 14px;
+    color: #374151;
+
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* Texto de exemplo dentro dos campos */
+.campo-modal input::placeholder {
+    color: #9ca3af;
+}
+
+/* Destaque ao clicar ou selecionar */
+.campo-modal input:focus,
+.campo-modal select:focus,
+.campo-status select:focus {
+    border-color: #237a23;
+    box-shadow: 0 0 0 3px rgba(35, 122, 35, 0.12);
+}
+
+/* Aparência quando o mouse passa por cima */
+.campo-modal input:hover,
+.campo-modal select:hover,
+.campo-status select:hover {
+    border-color: #75a863;
+}
+
+/* Campo de situações: texto e seleção lado a lado */
+.campo-status {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.campo-status label {
+    flex-shrink: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.campo-status select {
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+}
+.filtro-situacoes {
+    display: flex;
+    flex-direction: column; /* Coloca um campo abaixo do outro */
+    align-items: stretch;
+    gap: 7px;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.filtro-situacoes label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.filtro-situacoes select {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    font-size: 14px;
+    color: #374151;
+    background-color: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    cursor: pointer;
+    outline: none;
+    transition: 0.2s;
+}
+
+.filtro-situacoes select:focus {
+    border-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(35, 122, 35, 0.12);
+}
+
+
+
+/* Produtos com estoque esgotado */
+.estoque-tabela tbody tr.estoque-produto-esgotado {
+    background-color: #f3f4f6;
+}
+
+.estoque-tabela tbody tr.estoque-produto-esgotado td {
+    color: #9ca3af;
+}
+
+.estoque-tabela tbody tr.estoque-produto-esgotado
+.estoque-produto-nome {
+    color: #6b7280;
+}
+
+.estoque-tabela tbody tr.estoque-produto-esgotado:hover {
+    background-color: #e9ecef;
+}
+
+/* Identificação da situação Esgotado */
+.estoque-status-esgotado {
+    background-color: #e5e7eb;
+    border: 1px solid #d1d5db;
+    color: #6b7280;
+}
+
+
+.estoque-tabela tbody tr.estoque-produto-esgotado {
+    background-color: #f3f4f6;
+}
+
+.estoque-tabela tbody tr.estoque-produto-esgotado td {
+    color: #9ca3af;
+}
+
+.estoque-tabela tbody tr.estoque-produto-esgotado .estoque-produto-nome {
+    color: #6b7280;
+}
+
+.estoque-status-esgotado {
+    background-color: #e5e7eb;
+    border: 1px solid #d1d5db;
+    color: #6b7280;
+}
+
+.estoque-tabela tbody tr.estoque-produto-desativado {
+    background-color: #eceff1;
+}
+
+.estoque-tabela tbody tr.estoque-produto-desativado td {
+    color: #9ca3af;
+}
+
+.estoque-tabela tbody tr.estoque-produto-desativado .estoque-produto-nome {
+    color: #6b7280;
+}
+
+.estoque-status-desativado {
+    background-color: #e5e7eb;
+    border: 1px solid #d1d5db;
+    color: #6b7280;
+}

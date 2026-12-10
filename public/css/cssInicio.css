@@ -1,0 +1,1429 @@
+/* =========================================================
+
+   MINUS — CSS INÍCIO REVISADO
+
+   Regras agrupadas por componente; duplicações removidas.
+
+   ========================================================= */
+
+/* ---------- Base e estrutura geral ---------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    max-width: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    min-width: 320px;
+    max-width: 100%;
+}
+
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+}
+
+input,
+select,
+textarea,
+button {
+    max-width: 100%;
+    min-width: 0;
+    font: inherit;
+}
+
+.dashboard-container,
+.main-content {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.header {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    flex-shrink: 0;
+}
+
+.header > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* ---------- Grade principal da página inicial ---------- */
+
+.dashboard-container .content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: clamp(12px, 1.5vw, 23px);
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    margin: 15px;
+}
+
+.dashboard-container .content-grid > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* A coluna direita reúne resumo e previsão sem forçar altura. */
+
+.dashboard-container .content-grid > div:last-child {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    gap: 14px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Remove a margem global de .card-box vinda do cssPadrao.css.
+   Evita o clima ultrapassar a largura da coluna direita. */
+.dashboard-container .content-grid .card-box {
+    margin: 0;
+}
+
+.dashboard-container .content-grid > div:last-child > .card-box {
+    flex-shrink: 0;
+}
+
+.card-box {
+    min-width: 0;
+    max-width: 100%;
+    padding: 15px 20px;
+    overflow-wrap: anywhere;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.card-box h3 {
+    margin-top: 0;
+    font-size: 16px;
+    color: #1f2937;
+}
+
+.card-header-flex {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+/* ---------- Botões gerais da página inicial ---------- */
+
+.btn-nova-tarefa {
+    margin-left: auto;
+    margin-right: 1px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 6px;
+    background: #16a34a;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-nova-tarefa:hover {
+    background: #15803d;
+}
+
+.btn-todas-tarefas {
+    display: inline-block;
+    padding: 10px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    color: #16a34a;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* ---------- Agenda / tarefas ---------- */
+
+.card-tarefas {
+    display: flex;
+    flex-direction: column;
+    height: max(620px, calc(100vh - 135px));
+    height: max(620px, calc(100dvh - 135px));
+    min-height: 0;
+    overflow: hidden;
+}
+
+.card-tarefas .card-header-flex {
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.tarefas-data-extenso {
+    display: block;
+    margin-top: 4px;
+    color: #6b7280;
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+.tarefas-navegacao {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 0 14px;
+    border-bottom: 1px solid #edf0f2;
+}
+
+.tarefas-navegacao input[type="date"] {
+    flex: 1;
+    min-width: 140px;
+    height: 36px;
+    padding: 8px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    background: #fff;
+    color: #374151;
+    font-size: 12px;
+}
+
+.tarefas-navegacao input[type="date"]:focus {
+    outline: none;
+    border-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+}
+
+.btn-dia-nav,
+.btn-hoje {
+    height: 36px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    background: #fff;
+    color: #374151;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-dia-nav {
+    width: 36px;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.btn-hoje {
+    padding: 0 14px;
+    border-color: #175e30;
+    background: #20853e;
+    color: #ffffff;
+    font-size: 12px;
+}
+
+.btn-dia-nav:hover,
+.btn-hoje:hover {
+    border-color: #aba7a7;
+    background: #ffffff;
+}
+
+.card-tarefas .tasks-list {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 9px;
+    min-height: 0;
+    max-height: none;
+    padding: 14px 4px 4px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    transition: opacity 0.15s;
+}
+
+.card-tarefas .tasks-list.carregando,
+.tasks-list.carregando {
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+.task-item {
+    display: flex;
+    flex: 0 0 auto;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    min-height: 58px;
+    padding: 12px 15px;
+    border: 2px solid #5d616a24;
+    border-radius: 8px;
+    background: #fff;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    transition: border-color 0.18s, background 0.18s, transform 0.18s;
+}
+
+.task-item:hover {
+    border-color: #048734;
+    background: #f8fdf9;
+    transform: translateY(-1px);
+}
+
+.task-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.task-dot {
+    flex: 0 0 10px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #22c55e;
+}
+
+.task-title {
+    min-width: 0;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.task-time {
+    flex-shrink: 0;
+    color: #1f2937;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.tasks-vazio {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    min-height: 200px;
+    padding: 30px 18px;
+    color: #6b7280;
+    text-align: center;
+    font-size: 14px;
+}
+
+.tasks-vazio p {
+    margin: 0;
+}
+
+.tasks-vazio-icone {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    background: #f0fdf4;
+    font-size: 27px;
+}
+
+/* O botão no estado vazio fica centralizado no card. */
+.tasks-vazio .btn-nova-tarefa {
+    margin: 0;
+}
+
+/* ---------- Resumo dos últimos 7 dias ---------- */
+
+.resumo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    min-width: 0;
+    margin-top: 15px;
+}
+
+.resumo-metric {
+    min-width: 0;
+    max-width: 100%;
+    padding: 15px;
+    overflow-wrap: anywhere;
+    border: 2px solid #5d616a24;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.resumo-metric .metric-value {
+    margin-bottom: 4px;
+    color: #16a34a;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.resumo-metric .metric-value.dark {
+    color: #1f2937;
+}
+
+.resumo-metric .metric-label {
+    color: #6b7280;
+    font-size: 11px;
+}
+
+/* ---------- Previsão do tempo ---------- */
+
+/* A coluna direita tem duas caixas; clima ocupa o restante.
+   O width:auto + margin:0 impedem estouro lateral no F11. */
+.dashboard-container .content-grid > div:last-child > .tempo-card {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: clamp(12px, 1.5vh, 22px);
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 340px;
+    height: auto;
+    margin: 0;
+    padding: 16px 20px;
+    overflow: hidden;
+}
+
+.tempo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+.tempo-header h3 {
+    margin: 0;
+    color: #202124;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.tempo-location {
+    display: block;
+    margin-top: 2px;
+    color: #70757a;
+    font-size: 11px;
+}
+
+.tempo-card .tempo-atual {
+    min-width: 0;
+    margin: 0;
+}
+
+.tempo-main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    margin: 8px 0;
+}
+
+.tempo-main > div {
+    min-width: 0;
+}
+
+#tempoIcone {
+    display: flex;
+    flex: 0 0 52px;
+    justify-content: center;
+    align-items: center;
+    width: 52px;
+    height: 52px;
+    font-size: 38px !important;
+    line-height: 1;
+}
+
+.tempo-temp {
+    color: #202124;
+    font-size: 61px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -1px;
+}
+
+.tempo-desc {
+    margin-top: 3px;
+    color: #5f6368;
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.tempo-sensacao {
+    margin-top: 3px;
+    color: #5f6368;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+/* Previsão dos próximos dias */
+.tempo-card .tempo-semana {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding-top: 30px;
+    border-top: 1px solid #e8eaed;
+    overflow: hidden;
+}
+
+.tempo-card .week-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    align-items: stretch;
+    gap: clamp(5px, 0.7vw, 12px);
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 5px 0 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+}
+
+.week-days::-webkit-scrollbar,
+.horas-clima::-webkit-scrollbar {
+    height: 4px;
+}
+
+.week-days::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: #dadce0;
+}
+
+.tempo-card .day-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+    min-height: 92px;
+    padding: 8px 2px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: #fff;
+    color: #202124;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.day-box:hover {
+    background: #f8f9fa;
+}
+
+.day-box.active {
+    border-color: #dadce0;
+    background: #f1f3f4;
+}
+
+.day-box strong {
+    margin: 0;
+    color: #5f6368;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.day-box .clima-icone {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1;
+}
+
+.day-box span:not(.clima-icone) {
+    color: #202124;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.day-box small {
+    margin-top: -4px;
+    color: #70757a;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+/* Previsão por hora: rolagem apenas dentro da faixa. */
+.tempo-card .tempo-horas {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding-top: 10px;
+    overflow: hidden;
+}
+
+.horas-clima {
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 6px 2px 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #c5c8ce transparent;
+}
+
+.horas-clima::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: #c5c8ce;
+}
+
+.hora-item {
+    display: flex;
+    flex: 0 0 43px;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 43px;
+    min-width: 43px;
+    max-width: 43px;
+    color: #5f6368;
+    font-size: 10px;
+    text-align: center;
+}
+
+.hora-item > span:first-child {
+    white-space: nowrap;
+}
+
+.hora-item strong {
+    color: #202124;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.hora-item .hora-icone {
+    font-size: 21px;
+    line-height: 1;
+}
+
+.hora-item .hora-chuva {
+    min-height: 11px;
+    color: #4285f4;
+    font-size: 9px;
+}
+
+/* ---------- Modais ---------- */
+
+.modal-overlay {
+    position: fixed;
+    z-index: 2000;
+    top: 0;
+    left: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    padding: 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-container {
+    width: 100%;
+    max-width: 460px;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    animation: modalSurgir 0.25s ease-out;
+}
+
+@keyframes modalSurgir {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.modal-header h3 {
+    color: #1f2937;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.modal-subtitle {
+    margin-top: 2px;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.modal-close {
+    border: 0;
+    background: none;
+    color: #9ca3af;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    color: #374151;
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    padding: 20px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 20px;
+    border-top: 1px solid #e5e7eb;
+    background: #f9fafb;
+}
+
+/* ---------- Formulários e campos ---------- */
+
+.form-group,
+.campo-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.form-group label,
+.campo-modal label {
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea,
+.campo-modal input,
+.campo-modal select,
+.campo-modal textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    outline: none;
+    background: #fff;
+    color: #1f2937;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus,
+.campo-modal input:focus,
+.campo-modal select:focus,
+.campo-modal textarea:focus {
+    border-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+}
+
+.form-group input:disabled,
+.form-group select:disabled,
+.campo-modal input:disabled,
+.campo-modal select:disabled {
+    border-color: #e5e7eb;
+    background: #f3f4f6;
+    color: #6b7280;
+    cursor: not-allowed;
+}
+
+.form-group textarea,
+.campo-modal textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.btn-cancelar,
+.btn-salvar,
+.btn-finaliza-session {
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-cancelar {
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: #374151;
+}
+
+.btn-cancelar:hover {
+    background: #f3f4f6;
+}
+
+.btn-salvar {
+    padding: 8px 18px;
+    border: 0;
+    background: #16a34a;
+    color: #fff;
+    font-weight: 700;
+    transition: background-color 0.2s;
+}
+
+.btn-salvar:hover {
+    background: #15803d;
+}
+
+.btn-finaliza-session {
+    border: 0;
+    background: #dc2626;
+    color: #fff;
+    transition: background-color 0.2s;
+}
+
+.btn-finaliza-session:hover {
+    background: #b91c1c;
+}
+
+/* ---------- Modal de perfil ---------- */
+
+.modal-container.modal-perfil {
+    width: 90%;
+    max-width: 850px;
+}
+
+.modal-body.modal-perfil-body {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 30px;
+    padding: 25px 30px;
+}
+
+.profile-avatar-section {
+    display: flex;
+    flex: 0 0 150px;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 150px;
+}
+
+.profile-avatar-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 130px;
+    height: 130px;
+    overflow: hidden;
+    border: 3px solid #dcfce7;
+    border-radius: 50%;
+    background: #f3f4f6;
+}
+
+.profile-avatar-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.btn-mudar-foto {
+    width: 100%;
+    padding: 8px 16px;
+    border-radius: 6px;
+    background: #16a34a;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-mudar-foto:hover {
+    background: #15803d;
+}
+
+.divisoria {
+    flex: 0 0 1px;
+    align-self: stretch;
+    min-height: 220px;
+    background: #e5e7eb;
+}
+
+.profile-form-grid {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    min-width: 0;
+}
+
+.profile-form-grid > * {
+    min-width: 0;
+}
+
+.input-with-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.input-with-button input {
+    width: 100%;
+    padding-right: 75px;
+}
+
+.btn-inline-alterar {
+    position: absolute;
+    right: 6px;
+    padding: 5px 12px;
+    border: 0;
+    border-radius: 6px;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-inline-alterar:hover {
+    background: #bbf7d0;
+}
+
+/* ---------- Tabela de bovinos ---------- */
+
+.tabela-bovinos-container {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.tabela-bovinos {
+    width: 100%;
+    min-width: 600px;
+    margin-top: 12px;
+    border-collapse: collapse;
+}
+
+.tabela-bovinos th,
+.tabela-bovinos td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.tabela-bovinos th {
+    background: #f9fafb;
+    font-weight: 600;
+}
+
+/* ---------- Indicadores da tela de animais ---------- */
+
+.animais-indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 20px 15px;
+}
+
+.indicador-animal {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.indicador-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #879187;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.indicador-valor {
+    display: block;
+    color: #294b35;
+    font-size: 28px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Gráficos da tela de animais ---------- */
+
+.graficos-animais {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 18px;
+    margin: 20px 15px;
+}
+
+.card-grafico {
+    min-width: 0;
+    max-width: 100%;
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.grafico-cabecalho {
+    margin-bottom: 14px;
+}
+
+.grafico-cabecalho h3 {
+    margin: 0 0 6px;
+    color: #1f2937;
+    font-size: 16px;
+}
+
+.grafico-cabecalho p {
+    margin: 0;
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+.grafico-container {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    height: 250px;
+}
+
+/* ---------- Pesquisa e filtros de bovinos ---------- */
+
+.ferramentas-bovinos {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.pesquisa-bovinos {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 220px;
+    gap: 6px;
+}
+
+.pesquisa-bovinos label,
+.filtro-bovino label {
+    color: #4b5563;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pesquisa-bovinos input,
+.filtro-bovino select {
+    min-height: 40px;
+    padding: 9px 11px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    background: #fff;
+    color: #374151;
+    font-size: 13px;
+}
+
+.pesquisa-bovinos input {
+    width: 100%;
+}
+
+.filtros-bovinos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filtro-bovino {
+    display: flex;
+    flex-direction: column;
+    min-width: 145px;
+    gap: 6px;
+}
+
+.filtro-bovino select {
+    width: 100%;
+}
+
+#contadorBovinos {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+#nenhumResultado td {
+    padding: 24px;
+    color: #6b7280;
+    text-align: center;
+}
+
+/* ---------- Modal de bovinos ---------- */
+
+.modal-bovino {
+    width: min(900px, 94vw);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.campos-bovino-modal {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    min-width: 0;
+}
+
+.campo-modal label {
+    color: #4b5563;
+    font-size: 12px;
+}
+
+.campo-modal input,
+.campo-modal select {
+    min-height: 40px;
+    padding: 9px 11px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.campo-modal input:disabled,
+.campo-modal select:disabled {
+    background: #f3f4f6;
+    color: #4b5563;
+    cursor: default;
+}
+
+/* ---------- Botão excluir ---------- */
+
+.btn-excluir {
+    padding: 10px 16px;
+    border: 1px solid #b91c1c;
+    border-radius: 7px;
+    background: #b91c1c;
+    color: #fff;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.btn-excluir:hover {
+    border-color: #991b1b;
+    background: #991b1b;
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+
+/* Até 1024px: dashboard em uma coluna. */
+@media (max-width: 1024px) {
+    .dashboard-container .content-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        margin: 12px;
+    }
+    .card-tarefas {
+        height: auto;
+        min-height: 560px;
+        overflow: visible;
+    }
+    .card-tarefas .tasks-list {
+        flex: 1 1 auto;
+        min-height: 320px;
+        max-height: 500px;
+    }
+    .dashboard-container .content-grid > div:last-child > .tempo-card {
+        flex: 0 1 auto;
+        min-height: 370px;
+        justify-content: space-around;
+    }
+    .animais-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .graficos-animais {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    body {
+        min-width: 320px;
+        height: auto;
+        min-height: 100vh;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+    .header {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px 15px;
+    }
+    .header img {
+        width: auto;
+        max-height: 55px;
+        object-fit: contain;
+    }
+    .NavBarLateral {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 0;
+        padding-bottom: 10px;
+        flex-shrink: 0;
+    }
+    .NavBarLateral-menu {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+        padding: 10px;
+    }
+    .NavBarLateral-menu li {
+        max-width: 100%;
+    }
+    .NavBarLateral-menu li a {
+        margin: 0;
+        padding: 9px 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+    .dashboard-container .content-grid {
+        gap: 12px;
+        margin: 10px;
+    }
+    .card-box {
+        padding: 14px;
+    }
+    .resumo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+    }
+    .resumo-metric {
+        padding: 12px 10px;
+    }
+    .resumo-metric .metric-value {
+        font-size: 16px;
+    }
+    .dashboard-container .content-grid > div:last-child > .tempo-card {
+        padding: 16px;
+    }
+    .tempo-temp {
+        font-size: 30px;
+    }
+    .animais-indicadores {
+        gap: 10px;
+        margin: 12px 10px;
+    }
+    .indicador-animal {
+        padding: 12px;
+    }
+    .indicador-valor {
+        font-size: 23px;
+    }
+    .graficos-animais {
+        gap: 12px;
+        margin: 12px 10px;
+    }
+    .card-grafico {
+        padding: 14px;
+    }
+    .grafico-container {
+        height: 220px;
+    }
+    .modal-container.modal-perfil {
+        width: 100%;
+        max-width: 600px;
+    }
+    .modal-body.modal-perfil-body {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        padding: 15px;
+    }
+    .profile-avatar-section {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+    .divisoria {
+        flex: 0 0 1px;
+        width: 100%;
+        height: 1px;
+        min-height: 1px;
+    }
+    .profile-form-grid,
+    .campos-bovino-modal {
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+    }
+}
+
+/* Celulares: os dias podem rolar horizontalmente sem cortar o card. */
+@media (max-width: 600px) {
+    .card-tarefas {
+        min-height: 520px;
+    }
+    .card-tarefas .card-header-flex {
+        align-items: flex-start;
+    }
+    .card-tarefas .tasks-list {
+        min-height: 320px;
+    }
+    .tarefas-navegacao {
+        gap: 5px;
+    }
+    .tarefas-navegacao input[type="date"] {
+        flex: 1;
+        width: 1px;
+        min-width: 0;
+        padding: 8px 5px;
+    }
+    .dashboard-container .content-grid > div:last-child > .tempo-card {
+        gap: 14px;
+        min-height: 0;
+        padding: 14px;
+    }
+    .tempo-card .tempo-card .week-days {
+        display: flex;
+        flex-flow: row nowrap;
+        gap: 9px;
+        overflow-x: auto;
+    }
+    .tempo-card .tempo-card .day-box {
+        flex: 0 0 54px;
+        width: 54px;
+        min-width: 54px;
+    }
+    .ferramentas-bovinos {
+        align-items: stretch;
+    }
+    .filtros-bovinos {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+    .campos-bovino-modal {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Celulares estreitos */
+@media (max-width: 480px) {
+    .header {
+        padding: 10px;
+    }
+    .dashboard-container .content-grid {
+        gap: 10px;
+        margin: 8px;
+    }
+    .card-box {
+        padding: 12px;
+    }
+    .card-header-flex {
+        align-items: flex-start;
+    }
+    .btn-nova-tarefa,
+    .btn-todas-tarefas {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+    .resumo-grid,
+    .animais-indicadores {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .resumo-metric {
+        padding: 12px;
+    }
+    .horas-clima {
+        gap: 8px;
+    }
+    .indicador-valor {
+        font-size: 22px;
+    }
+    .modal-overlay {
+        padding: 8px;
+    }
+    .modal-container {
+        max-height: calc(100vh - 16px);
+        max-height: calc(100dvh - 16px);
+    }
+    .modal-header,
+    .modal-footer {
+        padding: 12px;
+    }
+    .modal-body {
+        padding: 14px;
+    }
+}
+
+/* Preferência por animações reduzidas */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Seleção de cidade na previsão do tempo */
+.form-cidade-clima { display:grid; gap:5px; max-width:340px; margin:10px 0; }
+.form-cidade-clima label { font-size:12px; font-weight:600; }
+.campo-cidade-clima { display:flex; gap:6px; }
+.campo-cidade-clima input { min-width:0; flex:1; border:1px solid #cedccf; border-radius:7px; padding:8px; background:#fff; }
+.campo-cidade-clima button { border:0; border-radius:7px; background:#248044; color:#fff; font-weight:600; padding:8px 12px; cursor:pointer; }

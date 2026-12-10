@@ -1,0 +1,956 @@
+
+/* Estrutura básica do sistema */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Helvetica, Arial, sans-serif;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-width: 320px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #f4f5f7;
+    color: #333;
+    display: flex;
+    overflow: hidden;
+}
+
+.material-symbols-outlined {
+    font-size: 30px;
+    color: #1c661c;
+    vertical-align: middle;
+}
+
+/* Menu lateral */
+
+.NavBarLateral {
+    width: 240px;
+    min-width: 240px;
+    height: 100vh;
+    height: 100dvh;
+    background: linear-gradient(180deg, #237a23 0%, #124e12 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    flex-shrink: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.logo {
+    background-color: #fff;
+    padding: 5px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    display: block;
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+    max-height: 77px;
+    object-fit: contain;
+}
+
+.NavBarLateral-menu {
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+}
+
+.NavBarLateral-menu li a {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    padding: 14px 20px;
+    font-size: 18px;
+    font-weight: 500;
+    transition: background-color 0.2s, color 0.2s;
+    border-radius: 20px;
+    margin: 5px 15px;
+    overflow-wrap: anywhere;
+}
+
+.NavBarLateral-menu li.active a {
+    background-color: #fff;
+    color: #1c661c;
+    font-weight: bold;
+}
+
+.NavBarLateral-menu:hover li.active a {
+    background-color: transparent;
+    color: #fff;
+    font-weight: 500;
+}
+
+.NavBarLateral-menu li a:hover,
+.NavBarLateral-menu:hover li.active a:hover {
+    background-color: #fff;
+    color: #1c661c;
+    font-weight: bold;
+}
+
+/* Conteúdo e cabeçalho superior */
+
+.main-content {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.header {
+    width: 100%;
+    min-width: 0;
+    min-height: 88px;
+    background-color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 20px;
+    border-bottom: 1px solid #e5e7eb;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    flex-shrink: 0;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-width: 0;
+}
+
+.page-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #1f2937;
+    overflow-wrap: anywhere;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+    min-width: 0;
+    max-width: 320px;
+    flex-shrink: 1;
+}
+
+.user-avatar {
+    width: 52px;
+    height: 52px;
+    min-width: 42px;
+    border-radius: 50%;
+    border: 2px solid #d1d5db;
+    object-fit: cover;
+}
+
+.user-info {
+    min-width: 0;
+}
+
+.user-info .user-name {
+    font-size: 17px;
+    font-weight: bold;
+    color: #111827;
+    display: block;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dropdown-arrow {
+    font-size: 12px;
+    color: #4b5563;
+    margin-left: 5px;
+    flex-shrink: 0;
+}
+
+/* Tablets e notebooks menores */
+
+@media (max-width: 1024px) {
+    .NavBarLateral {
+        width: 200px;
+        min-width: 200px;
+    }
+
+    .NavBarLateral-menu li a {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+
+    .header {
+        padding: 15px;
+    }
+
+    .header-left {
+        gap: 12px;
+    }
+
+    .page-title {
+        font-size: 18px;
+    }
+}
+
+/* Celulares */
+
+@media (max-width: 768px) {
+    body {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        flex-direction: column;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .NavBarLateral {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        padding-bottom: 0;
+        overflow: visible;
+    }
+
+    .logo {
+        justify-content: center;
+        padding: 8px 15px;
+    }
+
+    .logo img {
+        width: auto;
+        max-width: 180px;
+        max-height: 55px;
+    }
+
+    .NavBarLateral-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+        padding: 10px;
+    }
+
+    .NavBarLateral-menu li {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .NavBarLateral-menu li a {
+        padding: 9px 12px;
+        margin: 0;
+        font-size: 13px;
+        border-radius: 8px;
+    }
+
+    .main-content {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    .header {
+        position: relative;
+        min-height: 0;
+        padding: 12px 15px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .header-left {
+        flex: 1 1 180px;
+    }
+
+    .page-title {
+        font-size: 17px;
+    }
+
+    .user-profile {
+        gap: 8px;
+    }
+
+    .user-avatar {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+    }
+
+    .user-info .user-name {
+        font-size: 12px;
+    }
+
+}
+
+/* Celulares estreitos */
+
+@media (max-width: 480px) {
+    .header {
+        padding: 10px;
+    }
+
+    .header-left {
+        flex-basis: 100%;
+    }
+.user-profile {
+    margin-left: auto;
+    max-width: 100%;
+}
+
+    .NavBarLateral-menu {
+        padding: 8px;
+    }
+
+    .NavBarLateral-menu li a {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}
+
+
+
+/*ModaisCSS*/
+/* Estilos gerais dos modais */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 20px;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-container {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  overflow-y: auto;
+  animation: modalSurgir 0.25s ease-out;
+}
+
+@keyframes modalSurgir {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.modal-header h3 {
+  font-size: 16px;
+  color: #1f2937;
+  font-weight: bold;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: #9ca3af;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  color: #374151;
+}
+
+.modal-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #1f2937;
+  background-color: #ffffff;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+}
+
+.form-group input:disabled,
+.form-group select:disabled,
+.form-group textarea:disabled {
+  background-color: #f3f4f6;
+  color: #6b7280;
+  cursor: not-allowed;
+  border-color: #e5e7eb;
+}
+
+.modal-footer {
+  padding: 14px 20px;
+  background-color: #f9fafb;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-cancelar {
+  padding: 8px 16px;
+  border: 1px solid #d1d5db;
+  background-color: #ffffff;
+  color: #374151;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-cancelar:hover {
+  background-color: #f3f4f6;
+}
+
+.btn-salvar {
+  padding: 8px 18px;
+  background-color: #16a34a;
+  border: none;
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-salvar:hover {
+  background-color: #15803d;
+}
+
+.btn-finaliza-session {
+  padding: 8px 16px;
+  border: none;
+  background-color: #dc2626;
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-finaliza-session:hover {
+  background-color: #b91c1c;
+}
+
+/* Modal de perfil do usuário */
+.modal-container.modal-perfil {
+  max-width: 850px !important;
+  width: 100%;
+  
+}
+
+.modal-subtitle {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+.modal-body.modal-perfil-body {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start;
+  gap: 30px;
+  padding: 25px 30px;
+}
+
+.profile-avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 150px;
+  flex-shrink: 0;
+}
+
+.profile-avatar-wrapper {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 3px solid #dcfce7;
+  background-color: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.profile-avatar-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.btn-mudar-foto {
+  background-color: #16a34a;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.2s;
+  width: 100%;
+}
+
+.btn-mudar-foto:hover {
+  background-color: #15803d;
+}
+
+.divisoria {
+  width: 1px;
+  background-color: #e5e7eb;
+  align-self: stretch;
+  min-height: 220px;
+}
+
+.profile-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.input-with-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-with-button input {
+  width: 100%;
+  padding-right: 75px;
+}
+
+.btn-inline-alterar {
+  position: absolute;
+  right: 6px;
+  background-color: #dcfce7;
+  color: #15803d;
+  border: none;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-inline-alterar:hover {
+  background-color: #bbf7d0;
+}
+
+/* Ajustes para telas menores */
+@media (max-width: 768px) {
+  .modal-overlay {
+    padding: 10px;
+  }
+
+  .modal-container.modal-perfil {
+    width: 95%;
+    margin: 10px;
+  }
+
+  .modal-body.modal-perfil-body {
+    flex-direction: column !important;
+    align-items: center;
+    gap: 20px;
+    padding: 15px;
+  }
+
+  .profile-avatar-section {
+    width: 100%;
+  }
+
+  .divisoria {
+    width: 100%;
+    height: 1px;
+    min-height: 1px;
+  }
+
+  .profile-form-grid {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+}
+
+
+
+
+
+
+
+/* =========================================
+   TABELAS DE BOVINOS E REPRODUÇÃO
+========================================= */
+
+.tabela-bovinos-container {
+    width: 100%;
+    max-height: 390px;
+    overflow: auto;
+    border: 1px solid #e3e9e0;
+    border-radius: 10px;
+}
+
+.tabela-bovinos {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+.tabela-bovinos th {
+    background-color: #f5f8f2;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.tabela-bovinos th,
+.tabela-bovinos td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   CAMPOS DE FORMULÁRIO E MODAIS
+========================================= */
+
+.campo-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.campo-modal label {
+    color: #4b5563;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.campo-modal input,
+.campo-modal select {
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 11px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #374151;
+    box-sizing: border-box;
+    font-size: 13px;
+}
+
+.campo-modal input:disabled,
+.campo-modal select:disabled {
+    background: #f3f4f6;
+    color: #4b5563;
+    cursor: default;
+}
+
+
+/* =========================================
+   CARDS
+========================================= */
+
+.card-box {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 15px 20px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    margin: 1px 30px 40px;
+}
+
+.card-header-flex {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    margin-bottom: 5px;
+}
+
+.card-header-flex h3 {
+    margin-right: auto;
+}
+
+.card-header-flex .total-bovinos {
+    margin-left: auto;
+}
+
+.card-box h3 {
+    font-size: 20px;
+    color: #1f2937;
+}
+
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+.botao-padrao {
+    background-color: #16a34a;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   NAVEGAÇÃO ENTRE BOVINOS E REPRODUÇÃO
+========================================= */
+
+.abas-rebanho {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin: 20px 30px;
+}
+
+.aba-rebanho-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 125px;
+    padding: 11px 20px;
+    border: 1px solid #237a23;
+    border-radius: 7px;
+    background: #237a23;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.aba-rebanho-link:hover {
+    background: #185e18;
+    border-color: #185e18;
+}
+
+/* Corrigir fundo amarelo do preenchimento automático */
+
+.modal-perfil input:-webkit-autofill,
+.modal-perfil input:-webkit-autofill:hover,
+.modal-perfil input:-webkit-autofill:focus,
+.modal-perfil input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+    -webkit-text-fill-color: #374151 !important;
+    caret-color: #374151;
+    transition: background-color 9999s ease-out 0s;
+}
+
+/* Visualizar senha no modal de perfil */
+
+.modal-perfil .campo-senha-perfil {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.modal-perfil .campo-senha-perfil input {
+    width: 100%;
+    padding-right: 48px;
+    box-sizing: border-box;
+}
+
+.modal-perfil .btn-mostrar-senha {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #6b7280;
+    cursor: pointer;
+}
+
+.modal-perfil .btn-mostrar-senha:hover {
+    color: #15803d;
+    background: #f3f4f6;
+}
+
+/* Espaço para o olho e o botão Alterar */
+.modal-perfil .campo-senha-perfil:has(.btn-inline-alterar) input {
+    padding-right: 120px;
+}
+
+.modal-perfil .campo-senha-perfil:has(.btn-inline-alterar)
+.btn-mostrar-senha {
+    right: 75px;
+}
+
+/* FOTO DE PERFIL NA NAVBAR */
+
+.user-avatar {
+    overflow: hidden;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.foto-perfil-navbar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* FOTO DE PERFIL NO MODAL */
+
+.profile-avatar-wrapper {
+    overflow: hidden;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.foto-perfil-modal {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* QUANDO O USUÁRIO NÃO TEM FOTO */
+
+.avatar-sem-foto {
+    font-weight: 700;
+    font-size: 24px;
+    color: #15803d;
+}
+
+
+/* Fotos do perfil: navbar e modal em todas as paginas do Minus */
+.user-avatar {
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.user-avatar .foto-perfil-navbar,
+.profile-avatar-wrapper .foto-perfil-modal {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    object-fit: cover;
+    border-radius: 50%;
+}
+.profile-avatar-wrapper .foto-perfil-modal[style*="display:none"],
+.profile-avatar-wrapper .foto-perfil-modal[style*="display: none"] {
+    display: none;
+}
+.user-avatar .avatar-sem-foto,
+.profile-avatar-wrapper .avatar-sem-foto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 28px;
+    color: #15803d;
+    font-weight: 700;
+}
+.profile-avatar-wrapper .avatar-sem-foto[style*="display:none"] { display: none; }

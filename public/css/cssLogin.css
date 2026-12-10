@@ -1,0 +1,234 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+}
+.login-box h2 {
+    font-size: 46px;
+    font-weight: 800;
+    color: #123f29;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+
+}
+.login-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    position: relative;
+    background-image: url("/MinusTCC/public/img/FundoVacaCadastro2.png");
+    background-size: cover;
+    background-position: left center;
+    background-repeat: no-repeat;
+}
+
+.svg-curva {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; 
+    z-index: 1; 
+}
+.lado-esquerdo {
+    width: 50%;
+    min-height: 100vh;
+    padding: 55px 70px;
+    position: relative;
+    z-index: 2; 
+
+}
+.logo {
+    width: 295px;
+    position: static;
+    z-index: 10;
+    margin-left: 1px;
+}
+
+.lado-esquerdo h1 {
+    margin-top: 1px;
+    color: #123f29;
+    font-size: 36px;
+    line-height: 1.15;
+    font-weight: 700;
+    position: relative;
+    z-index: 3;
+}
+
+.lado-direito {
+    width: 50%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2; 
+    background: transparent; 
+}
+.login-box {
+
+    width: 70%;
+    max-width: 500px;
+    text-align: center;
+}
+
+.subtitulo {
+
+    color: #7ca27c;
+    font-size: 14px;
+    margin-bottom: 50px;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="password"]
+ {
+
+    width: 100%;
+    height: 40px;
+    padding: 0 18px;
+    margin-bottom: 12px;
+    border: 1px solid #c8c8c8;
+    border-radius: 7px;
+    outline: none;
+    font-size: 13px;
+    color: #333;
+}
+form input:focus {
+    border-color: #4d941d;
+}
+
+
+
+
+.opcoes {
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}.opcoes label {
+
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #555;
+    font-size: 12px;
+    font-weight: bold;
+}.opcoes input[type="checkbox"] {
+
+    width: 15px;
+    height: 15px;
+    margin: 0;
+}.opcoes a {
+    color: #438d18;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+
+
+button {
+
+    width: 100%;
+    height: 41px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 6px;
+    background: #438d18;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+
+}button:hover {
+    background: #357512;
+
+}
+
+
+.ou {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 7px 0 20px;
+}.ou span {
+    height: 1px;
+    background: #ddd;
+    flex: 1;
+}.ou p {
+
+    color: #999;
+    font-size: 13px;
+}
+
+
+.criar-conta {
+    color: #438d18;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+
+
+.campo-senha {
+    position: relative;
+    width: 100%;
+}
+
+.campo-senha input {
+    width: 100%;
+    padding-right: 45px;
+}
+
+.campo-senha .btn-mostrar-senha {
+    position: absolute;
+    top: 40%;
+    right: 12px;
+    transform: translateY(-50%);
+
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    margin: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 0;
+    box-shadow: none !important;
+
+    color: #777;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.campo-senha .btn-mostrar-senha:hover,
+.campo-senha .btn-mostrar-senha:focus,
+.campo-senha .btn-mostrar-senha:active {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #1c661c;
+    box-shadow: none !important;
+    outline: none;
+}
+
+.campo-senha .btn-mostrar-senha svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+}
